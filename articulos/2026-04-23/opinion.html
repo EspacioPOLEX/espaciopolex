@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El mundo paga la guerra de Trump en Irán, pero Washington no escucha la factura · Espacio POLEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#2a7abf; --sky-dk:#1a5a9a; --sky-lt:#d6eaf8; --sky-pale:#eef6fc;
+      --white:#ffffff; --yellow:#f0c040; --yellow-dk:#d4a415;
+      --ink:#0f1923; --ink-mid:#2c3e50; --muted:#6b7f90; --rule:#cce0f0; --bg:#f7fafd;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky); box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px; background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .nav-logo-mark::after {
+      content: 'P'; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    .nav-logo-mark::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--yellow);
+    }
+    .nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--sky-dk); letter-spacing: .04em; }
+    .nav-wordmark span { color: var(--yellow-dk); }
+    .nav-back {
+      text-decoration: none; color: var(--ink-mid); font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: .4rem; transition: color .2s;
+    }
+    .nav-back:hover { color: var(--sky-dk); }
+
+    .article-hero {
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      padding: 8rem 5vw 4rem; position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .article-type-badge {
+      display: inline-block; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .25rem .8rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .article-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      color: rgba(255,255,255,.6); font-size: .78rem;
+    }
+    .article-meta-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      padding: .2rem .7rem; border-radius: 20px; color: rgba(255,255,255,.8); font-size: .72rem;
+    }
+
+    /* AdSense slots */
+    .ad-slot {
+      background: var(--sky-pale); border: 1px dashed var(--rule);
+      border-radius: 4px; padding: 1rem; text-align: center;
+      color: var(--muted); font-size: .75rem; margin: 2rem 0;
+      min-height: 90px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .article-body {
+      max-width: 800px; margin: 0 auto; padding: 3rem 5vw 5rem;
+    }
+    .article-body h1, .article-body h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      color: var(--sky-dk); margin: 2rem 0 .8rem; line-height: 1.2;
+    }
+    .article-body h1 { font-size: 2rem; }
+    .article-body h2 { font-size: 1.6rem; border-bottom: 2px solid var(--sky-lt); padding-bottom: .4rem; }
+    .article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink-mid); margin: 1.5rem 0 .5rem; }
+    .article-body p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-mid); }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { font-style: italic; color: var(--ink-mid); }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.2rem 1.5rem; }
+    .article-body li { margin-bottom: .5rem; font-size: 1rem; color: var(--ink-mid); line-height: 1.7; }
+    .article-body blockquote {
+      border-left: 4px solid var(--yellow); margin: 1.5rem 0;
+      padding: .8rem 1.2rem; background: var(--sky-pale); border-radius: 0 4px 4px 0;
+      font-style: italic; color: var(--ink-mid);
+    }
+    .article-body hr { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--sky); font-weight: 600; font-size: .85rem;
+      margin-bottom: 2rem; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--yellow-dk); }
+
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-brand">
+    <div class="nav-logo-mark"></div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <a href="../../index.html#publicaciones" class="nav-back">← Volver a publicaciones</a>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-content">
+    <span class="article-type-badge">Artículo de opinión</span>
+    <h1>El mundo paga la guerra de Trump en Irán, pero Washington no escucha la factura</h1>
+    <div class="article-meta">
+      <span class="article-meta-tag">🌐 Espacio POLEX</span>
+      <span>23 de abril de 2026</span>
+      <span class="article-meta-tag">Opinión</span>
+    </div>
+  </div>
+</div>
+
+<div class="article-body">
+  <a href="../../index.html#publicaciones" class="back-btn">← Volver a publicaciones</a>
+
+  <!-- ADSENSE: TOP — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <h1>El mundo paga la guerra de Trump en Irán, pero Washington no escucha la factura</h1>
+<p>Hay un dato que debería detener a cualquier lector antes de que forme una opinión sobre la guerra entre Estados Unidos e Irán: el precio de alquilar un carril en el Canal de Panamá ha llegado a niveles <strong>cinco veces superiores</strong> a los de antes del conflicto. No es una abstracción geopolítica. Es el costo real que pagan las empresas asiáticas que buscan petróleo occidental porque el Estrecho de Ormuz, por donde transita en tiempos de paz el 20% del petróleo comerciado en el mundo, está efectivamente cerrado. Y según el Pentágono, las minas sembradas en esa vía podrían tardar <strong>seis meses</strong> en ser desactivadas.</p>
+<p>Seis meses. El precio del combustible elevado, al menos, hasta las elecciones de medio término. Y aun así, el Senado de Estados Unidos ha rechazado por quinta vez consecutiva un esfuerzo demócrata para limitar los poderes de guerra de Trump.</p>
+<p>Aquí está mi tesis: <strong>la guerra de Irán no es solo un conflicto militar; es ya una crisis económica global de primer orden que Washington está eligiendo deliberadamente ignorar</strong>, mientras reparte el costo entre sus aliados, sus propios agricultores y los consumidores de todo el planeta.</p>
+<hr />
+<p>Los síntomas están documentados en el corpus de noticias de esta semana con una claridad casi brutal. La senadora Tina Smith, demócrata de Minnesota, no habla de doctrina estratégica cuando describe el impacto del conflicto: habla de <strong>agricultores</strong>. De costos de combustible que se comen los márgenes de quienes producen alimentos en el medio oeste americano. Su colega republicano Roger Marshall, del estado agrícola de Kansas, reconoce que los precios del combustible están subiendo y que eso "presiona a los granjeros", pero aun así defiende "terminar el trabajo" para evitar un Irán nuclear. Es una postura intelectualmente honesta, aunque políticamente costosa para sus propios votantes.</p>
+<p>Lo que ninguno de los dos senadores dice en voz alta es esto: Rusia está sacando provecho enorme de esta situación. El petróleo caro y el alivio de sanciones que Moscow ha conseguido en el contexto de la reconfiguración diplomática global significan, en palabras de <em>Foreign Policy</em>, que hay "sonrisas en el Kremlin". Vladimir Putin no disparó un solo misil en esta guerra. Pero es uno de sus principales beneficiarios.</p>
+<p>Mientras tanto, el productor malayo de condones Karex —sí, los preservativos— anuncia subidas de precios de entre el 20% y el 30% por las disrupciones en la cadena de suministro. Cuando una guerra llega hasta los preservativos y las cosechas de maíz de Minnesota, ha dejado de ser un asunto de política exterior para convertirse en política doméstica pura y dura.</p>
+<hr />
+<p>El problema estructural es que Trump gestiona este conflicto con una lógica de ciclos de 48 horas: amenaza con escalar, luego extiende el cese del fuego, luego vuelve a amenazar. Irán, por su parte, capturó dos barcos en el Estrecho de Ormuz <strong>horas después</strong> de que Trump anunciara la prórroga del alto el fuego. La señal es inequívoca: Teherán no percibe el cese el fuego como una señal de fuerza americana, sino como una confirmación de que puede seguir actuando con relativa impunidad en el ámbito marítimo.</p>
+<p>El Congreso, en teoría el contrapeso institucional, ha fallado cinco veces en invocar los poderes de guerra. Los republicanos, incluso los que representan a estados donde los agricultores sangran por los precios del combustible, prefieren la lealtad al presidente a la defensa de sus electores. Es una abdicación institucional que tiene consecuencias medibles en dólares y centavos.</p>
+<hr />
+<p>Lo que me parece más urgente —y más subestimado en el debate público— no es si Trump tiene razón o no en querer impedir un Irán nuclear. Eso es un debate legítimo y antiguo. Lo que me parece imperdonable es la <strong>ausencia de una estrategia de salida articulada y el silencio cómplice sobre los costos reales</strong> que esta guerra distribuye de forma desigual: los pagan los camioneros de Kansas, los compradores de petróleo en Asia, los conductores europeos, los países en desarrollo que dependen del comercio marítimo, y los franceses, que esta semana enterraron a un segundo soldado caído en el Líbano en una emboscada atribuida a Hezbollah.</p>
+<p>Washington no está pagando esta factura solo. Pero sí está decidiendo, unilateralmente, quién más la paga.</p>
+<p>Eso no es liderazgo. Es externalización del riesgo con la firma del hegemón.</p>
+
+  <!-- ADSENSE: BOTTOM — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <a href="../../index.html#publicaciones" class="back-btn" style="margin-top:1rem;">← Volver a publicaciones</a>
+</div>
+
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+</footer>
+
+</body>
+</html>

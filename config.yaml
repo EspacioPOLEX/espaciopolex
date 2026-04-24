@@ -1,0 +1,262 @@
+schedule:
+  interval_days: 3
+
+claude:
+  model: claude-sonnet-4-6
+  max_tokens: 2048
+
+fetcher:
+  request_timeout_seconds: 20
+  recency_days: 3
+  max_articles_per_source: 15
+  max_total_tokens: 60000
+  article_body_max_words: 300
+  user_agent: "DriftingCloud/1.0 (news aggregator)"
+
+thematic_filter:
+  min_keyword_matches: 2
+  keywords:
+    geopolitica:
+      - geopolit
+      - sanctions
+      - sanction
+      - war
+      - conflict
+      - nuclear
+      - treaty
+      - alliance
+      - NATO
+      - OTAN
+      - BRICS
+      - tensions
+      - proxy
+      - military
+      - missile
+      - sovereignty
+      - territorial
+      - invasion
+      - occupation
+      - ceasefire
+      - armistice
+      - deterrence
+      - escalation
+    politica_internacional:
+      - summit
+      - diplomacy
+      - diplomatic
+      - foreign policy
+      - bilateral
+      - multilateral
+      - president
+      - prime minister
+      - secretary of state
+      - chancellor
+      - United Nations
+      - " UN "
+      - G7
+      - G20
+      - Security Council
+      - UNSC
+      - election
+      - government
+      - regime
+      - coup
+      - referendum
+      - parliament
+      - senate
+      - congress
+      - minister of foreign
+      - foreign minister
+    relaciones_internacionales:
+      - ambassador
+      - embassy
+      - diplomatic relations
+      - bilateral relations
+      - cooperation
+      - agreement
+      - memorandum
+      - " MOU "
+      - partnership
+      - expulsion
+      - persona non grata
+      - normalization
+      - recognition
+      - sovereignty
+      - accords
+      - communiqué
+    comercio_exterior:
+      - trade war
+      - tariff
+      - import
+      - export
+      - customs
+      - supply chain
+      - " WTO "
+      - " GATT "
+      - free trade
+      - " FTA "
+      - CPTPP
+      - " RCEP "
+      - sanctions
+      - embargo
+      - protectionism
+      - dumping
+      - Belt and Road
+      - MERCOSUR
+      - NAFTA
+      - USMCA
+      - trade deficit
+      - trade surplus
+      - economic coercion
+      - market access
+
+sources:
+  # --- AGENCIAS DE NOTICIAS ---
+  - name: Reuters
+    url: https://www.reuters.com/world/
+    lang: en
+    region: international
+    scrape_selectors:
+      - "article p"
+      - "[data-testid='Body'] p"
+
+  - name: Associated Press
+    url: https://apnews.com/world-news
+    lang: en
+    region: international
+    scrape_selectors:
+      - ".RichTextStoryBody p"
+      - "article p"
+
+  - name: AFP (via Google News)
+    feed_url: https://news.google.com/rss/search?q=site:afp.com+international&hl=en-US&gl=US&ceid=US:en
+    lang: en
+    region: international
+
+  - name: Bloomberg Politics
+    feed_url: https://feeds.bloomberg.com/politics/news.rss
+    lang: en
+    region: international
+
+  - name: Xinhua News Agency
+    feed_url: http://www.xinhuanet.com/english/rss/worldnews.xml
+    lang: en
+    region: asia-pacific
+
+  - name: EFE Internacional
+    url: https://efe.com/mundo/
+    lang: es
+    region: international
+    scrape_selectors:
+      - "article p"
+      - ".article-body p"
+
+  # --- MEDIOS ANGLOSAJONES ---
+  - name: BBC News World
+    feed_url: http://feeds.bbci.co.uk/news/world/rss.xml
+    lang: en
+    region: international
+
+  - name: BBC News Europe
+    feed_url: http://feeds.bbci.co.uk/news/world/europe/rss.xml
+    lang: en
+    region: europe
+
+  - name: CNN International
+    feed_url: http://rss.cnn.com/rss/edition_world.rss
+    lang: en
+    region: international
+
+  - name: The Guardian World
+    feed_url: https://www.theguardian.com/world/rss
+    lang: en
+    region: international
+
+  - name: Financial Times World
+    feed_url: https://www.ft.com/world?format=rss
+    lang: en
+    region: international
+
+  - name: The Washington Post World
+    feed_url: https://feeds.washingtonpost.com/rss/world
+    lang: en
+    region: international
+
+  - name: The Economist International
+    feed_url: https://www.economist.com/international/rss.xml
+    lang: en
+    region: international
+
+  - name: Foreign Policy
+    feed_url: https://foreignpolicy.com/feed/
+    lang: en
+    region: international
+
+  - name: Politico Foreign Policy
+    feed_url: https://rss.politico.com/defense.xml
+    lang: en
+    region: international
+
+  - name: Al Jazeera English
+    feed_url: https://www.aljazeera.com/xml/rss/all.xml
+    lang: en
+    region: middle-east
+
+  - name: South China Morning Post International
+    feed_url: https://www.scmp.com/rss/5/feed
+    lang: en
+    region: asia-pacific
+
+  - name: Deutsche Welle World
+    feed_url: https://rss.dw.com/rdf/rss-en-all
+    lang: en
+    region: europe
+
+  - name: NHK World
+    feed_url: https://www3.nhk.or.jp/rss/news/cat6.xml
+    lang: en
+    region: asia-pacific
+
+  # --- MEDIOS EUROPEOS NO ANGLOSAJONES ---
+  - name: Le Monde International
+    url: https://www.lemonde.fr/international/
+    lang: fr
+    region: europe
+    scrape_selectors:
+      - "article p"
+      - ".article__content p"
+
+  - name: Der Spiegel International
+    feed_url: https://www.spiegel.de/international/index.rss
+    lang: de
+    region: europe
+
+  - name: Corriere della Sera Mondo
+    feed_url: http://xml2.corriereobjects.it/rss/homepage.xml
+    lang: it
+    region: europe
+
+  # --- MEDIOS EN ESPAÑOL ---
+  - name: El País Internacional
+    feed_url: https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada
+    lang: es
+    region: international
+
+  - name: La Nación Internacional
+    feed_url: https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/el-mundo/?outputType=xml
+    lang: es
+    region: latam
+
+  - name: Infobae Mundo
+    feed_url: https://www.infobae.com/feeds/rss/america/mundo/
+    lang: es
+    region: latam
+
+output:
+  base_dir: output
+  files:
+    resumen: resumen.md
+    tendencias: tendencias.md
+    opinion: opinion.md
+    newsletter: newsletter.md
+  log_file: runs.log

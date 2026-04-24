@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Estrecho en Llamas — 23 de abril de 2026 · Espacio POLEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#2a7abf; --sky-dk:#1a5a9a; --sky-lt:#d6eaf8; --sky-pale:#eef6fc;
+      --white:#ffffff; --yellow:#f0c040; --yellow-dk:#d4a415;
+      --ink:#0f1923; --ink-mid:#2c3e50; --muted:#6b7f90; --rule:#cce0f0; --bg:#f7fafd;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky); box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px; background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .nav-logo-mark::after {
+      content: 'P'; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    .nav-logo-mark::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--yellow);
+    }
+    .nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--sky-dk); letter-spacing: .04em; }
+    .nav-wordmark span { color: var(--yellow-dk); }
+    .nav-back {
+      text-decoration: none; color: var(--ink-mid); font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: .4rem; transition: color .2s;
+    }
+    .nav-back:hover { color: var(--sky-dk); }
+
+    .article-hero {
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      padding: 8rem 5vw 4rem; position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .article-type-badge {
+      display: inline-block; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .25rem .8rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .article-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      color: rgba(255,255,255,.6); font-size: .78rem;
+    }
+    .article-meta-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      padding: .2rem .7rem; border-radius: 20px; color: rgba(255,255,255,.8); font-size: .72rem;
+    }
+
+    /* AdSense slots */
+    .ad-slot {
+      background: var(--sky-pale); border: 1px dashed var(--rule);
+      border-radius: 4px; padding: 1rem; text-align: center;
+      color: var(--muted); font-size: .75rem; margin: 2rem 0;
+      min-height: 90px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .article-body {
+      max-width: 800px; margin: 0 auto; padding: 3rem 5vw 5rem;
+    }
+    .article-body h1, .article-body h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      color: var(--sky-dk); margin: 2rem 0 .8rem; line-height: 1.2;
+    }
+    .article-body h1 { font-size: 2rem; }
+    .article-body h2 { font-size: 1.6rem; border-bottom: 2px solid var(--sky-lt); padding-bottom: .4rem; }
+    .article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink-mid); margin: 1.5rem 0 .5rem; }
+    .article-body p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-mid); }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { font-style: italic; color: var(--ink-mid); }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.2rem 1.5rem; }
+    .article-body li { margin-bottom: .5rem; font-size: 1rem; color: var(--ink-mid); line-height: 1.7; }
+    .article-body blockquote {
+      border-left: 4px solid var(--yellow); margin: 1.5rem 0;
+      padding: .8rem 1.2rem; background: var(--sky-pale); border-radius: 0 4px 4px 0;
+      font-style: italic; color: var(--ink-mid);
+    }
+    .article-body hr { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--sky); font-weight: 600; font-size: .85rem;
+      margin-bottom: 2rem; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--yellow-dk); }
+
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-brand">
+    <div class="nav-logo-mark"></div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <a href="../../index.html#publicaciones" class="nav-back">← Volver a publicaciones</a>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-content">
+    <span class="article-type-badge">Newsletter</span>
+    <h1>El Estrecho en Llamas — 23 de abril de 2026</h1>
+    <div class="article-meta">
+      <span class="article-meta-tag">🌐 Espacio POLEX</span>
+      <span>23 de abril de 2026</span>
+      <span class="article-meta-tag">Newsletter</span>
+    </div>
+  </div>
+</div>
+
+<div class="article-body">
+  <a href="../../index.html#publicaciones" class="back-btn">← Volver a publicaciones</a>
+
+  <!-- ADSENSE: TOP — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <h2>El Estrecho en Llamas — 23 de abril de 2026</h2>
+<p><em>(Edición: La guerra que el mundo no puede ignorar)</em></p>
+<hr />
+<h3>La historia principal</h3>
+<p>El conflicto entre Estados Unidos e Irán —iniciado el 28 de febrero— sigue siendo la fuerza gravitacional que reorganiza la política y la economía globales. Esta semana, la tensión alcanzó un nuevo pico: Irán capturó dos barcos y abrió fuego contra tres embarcaciones en el Estrecho de Ormuz, horas después de que Trump anunciara una extensión indefinida del alto al fuego. La contradicción entre el gesto diplomático de Washington y la acción militar de Teherán revela cuán frágil es el equilibrio actual: no hay paz, pero tampoco hay guerra total. Solo un costoso limbo.</p>
+<p>Las consecuencias económicas son ya imposibles de ignorar. El Pentágono advirtió al Congreso que despejar el estrecho de minas podría tardar hasta seis meses, lo que significa que los precios del petróleo y la gasolina se mantendrán elevados al menos hasta las elecciones de mitad de período. Los precios de tránsito por el Canal de Panamá han llegado a niveles récord —cinco veces los niveles previos al conflicto— y hasta el costo de los condones podría subir un 30%, según el mayor fabricante mundial. La guerra no está contenida en el Golfo Pérsico: se siente en las cadenas de suministro de todo el planeta.</p>
+<p>En Washington, el Senado rechazó por quinta vez un intento demócrata de limitar los poderes de guerra de Trump en Irán, aunque cada vez más republicanos miran con inquietud el reloj constitucional. Mientras tanto, Rusia observa con discreta satisfacción: el petróleo caro y el alivio en sus sanciones le reportan dividendos estratégicos sin disparar un solo misil.</p>
+<hr />
+<h3>En breve</h3>
+<ul>
+<li>
+<p><strong>Japón rompe su tabú pacifista.</strong> Tokio levantó la prohibición de exportar armas letales vigente desde la posguerra, autorizando ventas a 17 países. Un giro histórico impulsado por el clima de seguridad regional.</p>
+</li>
+<li>
+<p><strong>Ucrania recibirá 90.000 millones de euros.</strong> La UE desbloqueó el préstamo tras la derrota electoral de Viktor Orbán en Hungría, quien fue el principal obstaculizador. También aprobó un vigésimo paquete de sanciones contra Rusia.</p>
+</li>
+<li>
+<p><strong>Control tecnológico contra China.</strong> El Comité de Asuntos Exteriores de la Cámara de Representantes avanzó en un paquete bipartidista de leyes para restringir la exportación de inteligencia artificial a China, señal de que el Congreso va más lejos que el propio gobierno Trump en esta materia.</p>
+</li>
+<li>
+<p><strong>Turquía como mediador.</strong> El presidente Erdogan anunció esfuerzos para reactivar negociaciones entre Rusia y Ucrania, y Kyiv pidió formalmente a Ankara que acoja una cumbre de líderes.</p>
+</li>
+<li>
+<p><strong>Francia llora a sus soldados en el Líbano.</strong> Un segundo soldado francés murió a causa de una emboscada atribuida a Hezbollah contra cascos azules de la ONU, elevando la tensión en el frente libanés.</p>
+</li>
+<li>
+<p><strong>Palestina, en el margen.</strong> Israel aprovecha la guerra con Irán para expandir su control sobre territorios de la Autoridad Palestina, mientras colonos arrecia y Gaza sigue bajo ataque. El Estado palestino parece más lejano que nunca.</p>
+</li>
+</ul>
+<hr />
+<h3>Perspectiva latinoamericana</h3>
+<p>Perú protagonizó esta semana un episodio revelador de cómo la presión de Washington moldea las decisiones soberanas de la región. El gobierno interino peruano cedió ante la presión estadounidense y retomó el contrato por 24 cazas F-16 valorados en 3.500 millones de dólares, después de que dos ministros —de Relaciones Exteriores y Defensa— renunciaran en señal de protesta. El caso ilustra la tensión entre autonomía política y alineamiento estratégico con Estados Unidos, especialmente en un año electoral.</p>
+<p>En México, la relación bilateral atraviesa una doble crisis simultánea: la muerte de funcionarios de la CIA en una operación contra un laboratorio de drogas en el norte del país reavivó las tensiones de seguridad con Washington, mientras la presidenta Sheinbaum niega conocimiento previo de la operación. A esto se suma el posible nombramiento de un banquero de desarrollo como embajador en Estados Unidos —un perfil inusual que sugiere que Ciudad de México quiere poner énfasis comercial y financiero en la relación bilateral de cara a las negociaciones del T-MEC.</p>
+<hr />
+<h3>Para seguir leyendo</h3>
+<ul>
+<li>
+<p><strong>"Russia Is Making Bank on Trump's Iran War"</strong> (<em>Foreign Policy</em>) — Explica con claridad cómo Moscú es el beneficiario silencioso del conflicto: vale la pena entender quién gana realmente esta guerra.</p>
+</li>
+<li>
+<p><strong>"Iran war drives Panama Canal lane prices to record high"</strong> (<em>Financial Times</em>) — Muestra el impacto concreto del conflicto en las rutas comerciales globales, con cifras que hablan por sí solas.</p>
+</li>
+<li>
+<p><strong>"Who Will Next Lead the United Nations?"</strong> (<em>Foreign Policy</em>) — En medio de la fragmentación global y el escepticismo hacia el multilateralismo, la disputa por la conducción de la ONU es más relevante que nunca.</p>
+</li>
+</ul>
+<hr />
+<h3>Cierre editorial</h3>
+<p>El mundo de esta semana es el de un orden internacional bajo presión máxima: una guerra que nadie llama por su nombre completo, alianzas que crujen y mercados que pagan la factura de las decisiones políticas. Lo más inquietante no es la crisis en sí, sino la sensación de que los mecanismos diseñados para contenerla —el Congreso, la ONU, el derecho internacional— funcionan cada vez con menos eficacia. Navegar este momento exige, más que nunca, información precisa y pensamiento crítico.</p>
+
+  <!-- ADSENSE: BOTTOM — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <a href="../../index.html#publicaciones" class="back-btn" style="margin-top:1rem;">← Volver a publicaciones</a>
+</div>
+
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+</footer>
+
+</body>
+</html>

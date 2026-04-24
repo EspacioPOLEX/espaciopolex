@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El mundo en tensión: cinco tendencias que definen el orden internacional en abril de 2026 · Espacio POLEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#2a7abf; --sky-dk:#1a5a9a; --sky-lt:#d6eaf8; --sky-pale:#eef6fc;
+      --white:#ffffff; --yellow:#f0c040; --yellow-dk:#d4a415;
+      --ink:#0f1923; --ink-mid:#2c3e50; --muted:#6b7f90; --rule:#cce0f0; --bg:#f7fafd;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky); box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px; background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .nav-logo-mark::after {
+      content: 'P'; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    .nav-logo-mark::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--yellow);
+    }
+    .nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--sky-dk); letter-spacing: .04em; }
+    .nav-wordmark span { color: var(--yellow-dk); }
+    .nav-back {
+      text-decoration: none; color: var(--ink-mid); font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: .4rem; transition: color .2s;
+    }
+    .nav-back:hover { color: var(--sky-dk); }
+
+    .article-hero {
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      padding: 8rem 5vw 4rem; position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .article-type-badge {
+      display: inline-block; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .25rem .8rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .article-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      color: rgba(255,255,255,.6); font-size: .78rem;
+    }
+    .article-meta-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      padding: .2rem .7rem; border-radius: 20px; color: rgba(255,255,255,.8); font-size: .72rem;
+    }
+
+    /* AdSense slots */
+    .ad-slot {
+      background: var(--sky-pale); border: 1px dashed var(--rule);
+      border-radius: 4px; padding: 1rem; text-align: center;
+      color: var(--muted); font-size: .75rem; margin: 2rem 0;
+      min-height: 90px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .article-body {
+      max-width: 800px; margin: 0 auto; padding: 3rem 5vw 5rem;
+    }
+    .article-body h1, .article-body h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      color: var(--sky-dk); margin: 2rem 0 .8rem; line-height: 1.2;
+    }
+    .article-body h1 { font-size: 2rem; }
+    .article-body h2 { font-size: 1.6rem; border-bottom: 2px solid var(--sky-lt); padding-bottom: .4rem; }
+    .article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink-mid); margin: 1.5rem 0 .5rem; }
+    .article-body p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-mid); }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { font-style: italic; color: var(--ink-mid); }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.2rem 1.5rem; }
+    .article-body li { margin-bottom: .5rem; font-size: 1rem; color: var(--ink-mid); line-height: 1.7; }
+    .article-body blockquote {
+      border-left: 4px solid var(--yellow); margin: 1.5rem 0;
+      padding: .8rem 1.2rem; background: var(--sky-pale); border-radius: 0 4px 4px 0;
+      font-style: italic; color: var(--ink-mid);
+    }
+    .article-body hr { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--sky); font-weight: 600; font-size: .85rem;
+      margin-bottom: 2rem; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--yellow-dk); }
+
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-brand">
+    <div class="nav-logo-mark"></div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <a href="../../index.html#publicaciones" class="nav-back">← Volver a publicaciones</a>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-content">
+    <span class="article-type-badge">Análisis de tendencias</span>
+    <h1>El mundo en tensión: cinco tendencias que definen el orden internacional en abril de 2026</h1>
+    <div class="article-meta">
+      <span class="article-meta-tag">🌐 Espacio POLEX</span>
+      <span>23 de abril de 2026</span>
+      <span class="article-meta-tag">Geopolítica</span>
+    </div>
+  </div>
+</div>
+
+<div class="article-body">
+  <a href="../../index.html#publicaciones" class="back-btn">← Volver a publicaciones</a>
+
+  <!-- ADSENSE: TOP — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <h1>El mundo en tensión: cinco tendencias que definen el orden internacional en abril de 2026</h1>
+<h2>1. La guerra de Irán como eje disruptor de la economía global</h2>
+<p>El conflicto iniciado el 28 de febrero entre Estados Unidos e Irán ha dejado de ser una crisis regional para convertirse en el principal perturbador del sistema económico internacional. Los artículos del corpus revelan una cadena de efectos que va mucho más allá del campo de batalla: el precio del tránsito por el Canal de Panamá ha alcanzado niveles históricos —cinco veces por encima de los previos al conflicto— ante la búsqueda de rutas alternativas por parte de compradores asiáticos de crudo occidental. El Pentágono ha advertido al Congreso que despejar el Estrecho de Ormuz de minas podría tomar hasta seis meses, lo que implica que los precios elevados del combustible se mantendrán al menos hasta las elecciones de mitad de período. Las consecuencias se extienden incluso a bienes de consumo cotidiano: el mayor productor mundial de condones, la empresa malaya Karex, anuncia subidas de precios de entre el 20 y el 30 por ciento.</p>
+<p>Simultáneamente, la dinámica diplomática es caótica: Irán extiende el ceasefire con una mano y captura embarcaciones en el Estrecho con la otra, mientras Trump oscila entre amenazas de escalada y extensiones del cese al fuego. Esta ambigüedad estratégica convierte la incertidumbre en el producto de exportación más dañino del conflicto. La pregunta que se impone es si Washington tiene una doctrina de salida o simplemente gestiona la presión doméstica semana a semana. Mientras tanto, Rusia —como señala <em>Foreign Policy</em>— cosecha beneficios silenciosos: petróleo caro y potencial alivio de sanciones.</p>
+<h2>2. El gran regreso de la coerción económica como instrumento político</h2>
+<p>Un patrón transversal une varios artículos aparentemente dispersos: la presión económica y comercial como sustituto o complemento de la fuerza militar en la política exterior estadounidense. El caso de Perú es paradigmático: dos ministros renunciaron y finalmente el gobierno cedió ante Washington para firmar la compra de cazas F-16, tras ser acusado de "mala fe" negociadora. El caso canadiense apunta en la misma dirección: el equipo Trump exige una "tarifa de entrada" antes de siquiera sentarse a renegociar el tratado comercial de América del Norte, a lo que el primer ministro Carney responde que Washington no dicta los términos. México, por su parte, navega una crisis de seguridad tras la muerte de agentes de la CIA en su territorio, al tiempo que Sheinbaum busca un nuevo embajador ante Estados Unidos con perfil financiero —el director de bancos de desarrollo— en señal de que la relación bilateral se juega cada vez más en el terreno económico.</p>
+<p>Esta tendencia revela una doctrina coherente, aunque impredecible: la administración Trump trata la geopolítica como una negociación comercial donde todo tiene precio y todo puede ser retenido como palanca. Las implicaciones para América Latina son severas: los márgenes de autonomía se reducen y las decisiones de seguridad, armamento y política exterior quedan subordinadas a la voluntad de Washington.</p>
+<h2>3. La carrera tecnológica y armamentística redefine las alianzas</h2>
+<p>Dos noticias aparentemente distantes convergen en una misma tendencia estructural. En Washington, el Comité de Asuntos Exteriores de la Cámara avanza en un paquete bipartidista de controles a la exportación de tecnología de inteligencia artificial hacia China, con un consenso inusual entre demócratas y republicanos. En Tokio, Japón levanta la prohibición de exportar armas letales vigente desde la posguerra, autorizando ventas a 17 países en un giro histórico de su doctrina pacifista.</p>
+<p>Ambas decisiones responden a una misma lógica: la competencia sistémica con China está rediseñando las reglas del orden internacional construido tras 1945. Japón rearma; Estados Unidos cierra compuertas tecnológicas; Taiwan denuncia presiones chinas que le impidieron sobrevolar varios países africanos camino a Eswatini. El mapa de las lealtades se está redibujando no en torno a valores o ideología, sino en torno a capacidades militares y acceso tecnológico. La pregunta de fondo es si este rearme generalizado —incluyendo la alerta sobre la alianza EE.UU.-Corea del Sur en materia de inteligencia— produce más seguridad colectiva o simplemente eleva el umbral del próximo conflicto.</p>
+<h2>4. Europa: solidaridad bajo tensión, soberanía en construcción</h2>
+<p>El corpus europeo muestra una Unión Europea que avanza en su apoyo a Ucrania —€90.000 millones en préstamos desbloqueados tras la derrota electoral de Orbán en Hungría— pero que simultáneamente enfrenta presiones internas y externas que cuestionan su cohesión. Trump evalúa sanciones contra aliados de la OTAN que no cumplan sus compromisos de gasto en defensa. Francia llora a sus cascos azules muertos en el Líbano en una emboscada atribuida a Hezbolá. Alemania debate los límites de la transición energética ante el riesgo de desindustrialización.</p>
+<p>El patrón es claro: Europa está aprendiendo a actuar con mayor autonomía estratégica, pero lo hace bajo una presión constante desde Washington y desde sus propias fracturas internas. El desbloqueo del préstamo a Ucrania muestra que las instituciones europeas tienen más resiliencia de lo que se suponía, pero dependen de variables electorales nacionales —el resultado en Hungría— que escapan a su control directo.</p>
+<h2>5. La fragmentación multilateral y la crisis de legitimidad global</h2>
+<p>Dos artículos anclan esta tendencia con precisión: la pregunta abierta sobre quién liderará la ONU —en un contexto de "fragmentación global y sentimiento anti-multilateral", según <em>Foreign Policy</em>— y el informe que documenta cómo el cambio climático perturbó 23 elecciones en 2024. A esto se suman el juicio masivo en El Salvador a 486 presuntos pandilleros con garantías procesales cuestionadas, la implicación de los Emiratos Árabes en Sudán a través de mercenarios colombianos, y las dudas sobre un resort cripto en Timor-Leste vinculado a redes de crimen organizado chino.</p>
+<p>Lo que conecta estos casos es el debilitamiento simultáneo de las normas internacionales, el Estado de derecho doméstico y los mecanismos de rendición de cuentas. El multilateralismo no está simplemente bajo presión: está siendo sustituido por arreglos bilaterales de poder duro, donde quien tiene la palanca económica o militar dicta las condiciones. La elección del próximo secretario general de la ONU será, en ese contexto, un test revelador sobre si queda voluntad política suficiente para preservar aunque sea la arquitectura formal del orden internacional de posguerra.</p>
+
+  <!-- ADSENSE: BOTTOM — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <a href="../../index.html#publicaciones" class="back-btn" style="margin-top:1rem;">← Volver a publicaciones</a>
+</div>
+
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+</footer>
+
+</body>
+</html>

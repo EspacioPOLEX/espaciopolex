@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacio POLEX · Política Internacional & Relaciones Internacionales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:    #2a7abf;
+      --sky-dk: #1a5a9a;
+      --sky-lt: #d6eaf8;
+      --sky-pale: #eef6fc;
+      --white:  #ffffff;
+      --yellow: #f0c040;
+      --yellow-dk: #d4a415;
+      --ink:    #0f1923;
+      --ink-mid:#2c3e50;
+      --muted:  #6b7f90;
+      --rule:   #cce0f0;
+      --bg:     #f7fafd;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky);
+      box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px;
+      background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .nav-logo-mark svg { display: block; }
+    .nav-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: var(--sky-dk); letter-spacing: .04em;
+    }
+    .nav-wordmark span { color: var(--yellow-dk); }
+
+    .nav-links { display: flex; align-items: center; gap: 1.8rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-mid);
+      font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+      font-weight: 500; position: relative; padding-bottom: 2px; transition: color .25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--yellow);
+      transform: scaleX(0); transform-origin: left; transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--sky-dk); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 5vw 6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(240,192,64,.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-arc {
+      position: absolute; top: -20%; right: -5%;
+      width: 70vmin; height: 70vmin;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.12); pointer-events: none;
+    }
+    .hero-arc:nth-child(2) { width: 50vmin; height: 50vmin; top: 5%; right: 5%; border-color: rgba(240,192,64,.18); }
+    .hero-arc:nth-child(3) { width: 85vmin; height: 85vmin; top: -30%; right: -15%; }
+
+    .hero-globe-wrap {
+      position: absolute; right: 3vw; top: 50%; transform: translateY(-52%);
+      width: clamp(260px, 38vmin, 460px); height: clamp(260px, 38vmin, 460px);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-globe-wrap svg { width: 100%; height: 100%; }
+
+    .hero-stat-cards {
+      position: absolute; right: 5vw; bottom: 9rem;
+      display: flex; gap: .9rem; z-index: 1;
+    }
+    .hero-stat-card {
+      background: rgba(255,255,255,.11);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px; padding: .9rem 1.1rem; text-align: center;
+      min-width: 105px;
+      opacity: 0; animation: up .7s forwards;
+    }
+    .hero-stat-card:nth-child(1) { animation-delay: .65s; }
+    .hero-stat-card:nth-child(2) { animation-delay: .82s; }
+    .hero-stat-card:nth-child(3) { animation-delay: .99s; }
+    .hsc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    .hsc-icon { color: var(--yellow); display: flex; justify-content: center; margin-bottom: .25rem; }
+    .hsc-icon svg { width: 20px; height: 20px; }
+    .hsc-label { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-top: .25rem; }
+
+    .hero-content { position: relative; z-index: 1; max-width: 600px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(240,192,64,.2); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      padding: .3rem .9rem; border-radius: 2px; margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(16px); animation: up .7s .1s forwards;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 700;
+      line-height: 1.0; color: var(--white);
+      opacity: 0; transform: translateY(16px); animation: up .7s .25s forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--yellow); }
+    .hero-sub {
+      margin-top: 1.2rem; font-size: 1.05rem;
+      color: rgba(255,255,255,.75); max-width: 52ch; font-weight: 300;
+      opacity: 0; transform: translateY(16px); animation: up .7s .4s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; transform: translateY(16px); animation: up .7s .55s forwards;
+    }
+    .hero-ai-note {
+      margin-top: 2rem; font-size: .6rem; color: rgba(255,255,255,.2);
+      letter-spacing: .04em;
+      opacity: 0; animation: up .7s 1.3s forwards;
+    }
+    .btn {
+      display: inline-block; text-decoration: none;
+      padding: .75rem 2rem; border-radius: 3px;
+      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 600; font-family: 'Outfit', sans-serif;
+      transition: all .25s; cursor: pointer; border: none;
+    }
+    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    .btn-yellow:hover { background: var(--yellow-dk); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(240,192,64,.4); }
+    .btn-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.5); color: var(--white); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: rgba(255,255,255,.5); font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after { content: '↓'; font-size: 1rem; }
+
+    /* SECTION COMMONS */
+    section { padding: 6rem 5vw; }
+    .sec-label {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--sky); font-weight: 600; margin-bottom: 1rem;
+    }
+    .sec-label::before { content: ''; width: 24px; height: 2px; background: var(--yellow); }
+    h2.sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--sky-dk); line-height: 1.1;
+    }
+    .sec-desc { margin-top: .7rem; color: var(--muted); font-size: .9rem; max-width: 55ch; }
+
+    /* TEMAS */
+    #temas { background: var(--white); border-top: 3px solid var(--sky-lt); }
+    .temas-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; margin-top: 3rem; align-items: start;
+    }
+    .temas-subsec-label {
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--sky-dk); font-weight: 700;
+      padding-bottom: .6rem; margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--yellow);
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .temas-subsec-label svg { width: 15px; height: 15px; color: var(--yellow-dk); flex-shrink: 0; }
+    .temas-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: .9rem;
+    }
+    .consultoria-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: .9rem;
+    }
+    .tema-card {
+      border: 1.5px solid var(--rule); border-radius: 6px; padding: 1.3rem 1.1rem;
+      background: var(--sky-pale); position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s; cursor: default;
+    }
+    .tema-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+    }
+    .tema-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(42,122,191,.12); border-color: var(--sky); }
+    .tema-card:hover::after { transform: scaleX(1); }
+    .tema-icon { margin-bottom: .8rem; color: var(--sky); }
+    .tema-icon svg { width: 26px; height: 26px; }
+    .tema-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 700; color: var(--sky-dk); margin-bottom: .3rem;
+    }
+    .tema-card p { font-size: .76rem; color: var(--muted); line-height: 1.5; }
+
+    .cons-card {
+      border: 1.5px solid var(--rule); border-radius: 6px; padding: 1.3rem 1.4rem;
+      background: var(--white); position: relative; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s; cursor: default;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .cons-card::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--yellow); transform: scaleY(0); transform-origin: top; transition: transform .3s;
+    }
+    .cons-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(42,122,191,.12); border-color: var(--sky); }
+    .cons-card:hover::after { transform: scaleY(1); }
+    .cons-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: var(--sky-pale); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: var(--sky);
+    }
+    .cons-icon svg { width: 22px; height: 22px; }
+    .cons-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--sky-dk); margin-bottom: .3rem;
+    }
+    .cons-card p { font-size: .77rem; color: var(--muted); line-height: 1.5; }
+
+    /* PUBLICACIONES */
+    #publicaciones { background: var(--bg); }
+    .pub-filters { display: flex; gap: .6rem; flex-wrap: wrap; margin: 2rem 0 2.5rem; }
+    .filter-btn {
+      padding: .4rem 1.1rem; border-radius: 20px; border: 1.5px solid var(--rule);
+      background: var(--white); color: var(--muted);
+      font-size: .75rem; font-family: 'Outfit', sans-serif; font-weight: 500;
+      cursor: pointer; transition: all .2s; letter-spacing: .05em;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--sky); border-color: var(--sky); color: var(--white); }
+
+    .pub-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+    .pub-card {
+      background: var(--white); border: 1px solid var(--rule); border-radius: 6px;
+      overflow: hidden; transition: box-shadow .3s, transform .3s;
+      display: flex; flex-direction: column;
+    }
+    .pub-card:hover { box-shadow: 0 12px 40px rgba(42,122,191,.12); transform: translateY(-3px); }
+    .pub-card-top {
+      background: linear-gradient(135deg, var(--sky-dk), var(--sky));
+      padding: 1.8rem 1.6rem 1.4rem;
+      position: relative; overflow: hidden; min-height: 130px;
+    }
+    .pub-card-top::before {
+      content: ''; position: absolute; top: -20px; right: -20px;
+      width: 100px; height: 100px; border-radius: 50%; background: rgba(240,192,64,.15);
+    }
+    .pub-type {
+      display: inline-block; font-size: .63rem; letter-spacing: .18em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .18rem .6rem; border-radius: 2px; margin-bottom: .8rem;
+    }
+    .pub-card-top h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--white);
+      line-height: 1.25; position: relative; z-index: 1;
+    }
+    .pub-card-body { padding: 1.4rem 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .pub-card-body p { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .pub-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--sky-lt);
+      font-size: .75rem; color: var(--muted);
+    }
+    .pub-tag {
+      background: var(--sky-pale); color: var(--sky);
+      padding: .2rem .6rem; border-radius: 3px; font-size: .68rem; font-weight: 500;
+    }
+    .pub-link {
+      text-decoration: none; color: var(--sky); font-weight: 600;
+      font-size: .78rem; display: flex; align-items: center; gap: .3rem;
+      transition: color .2s; margin-top: .8rem;
+    }
+    .pub-link:hover { color: var(--yellow-dk); }
+    .pub-cta { text-align: center; margin-top: 3rem; }
+
+    /* SOBRE EL PROYECTO */
+    #sobre-proyecto { background: var(--sky-dk); color: var(--white); }
+    .sobre-layout {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem;
+      align-items: center; margin-top: 3rem;
+    }
+    .proyecto-logo-col { display: flex; flex-direction: column; align-items: center; }
+    .proyecto-logo-ring {
+      width: 200px; height: 200px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.04);
+      position: relative;
+    }
+    .proyecto-logo-ring::before {
+      content: ''; position: absolute; inset: -12px;
+      border-radius: 50%; border: 1px solid rgba(240,192,64,.2);
+    }
+    .proyecto-logo-ring::after {
+      content: ''; position: absolute; inset: -24px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.07);
+    }
+    .proyecto-logo-ring svg { width: 134px; height: 134px; }
+    .proyecto-pillars {
+      display: flex; gap: .7rem; margin-top: 2.2rem; width: 100%;
+    }
+    .pilar {
+      flex: 1; text-align: center;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; padding: 1rem .5rem;
+      transition: background .25s, border-color .25s;
+    }
+    .pilar:hover { background: rgba(255,255,255,.12); border-color: rgba(240,192,64,.3); }
+    .pilar-icon { color: var(--yellow); display: flex; justify-content: center; margin-bottom: .45rem; }
+    .pilar-icon svg { width: 20px; height: 20px; }
+    .pilar-label { font-size: .58rem; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.6); line-height: 1.4; }
+
+    .sobre-text .sec-label { color: var(--yellow); }
+    .sobre-text .sec-label::before { background: var(--yellow); }
+    .sobre-text h2 { color: var(--white); }
+    .sobre-text .bio { margin-top: 1.4rem; font-size: .95rem; color: rgba(255,255,255,.8); line-height: 1.8; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+    .skill-tag {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.85); padding: .3rem .9rem; border-radius: 20px;
+      font-size: .75rem; letter-spacing: .05em;
+    }
+
+    /* RECURSOS */
+    #recursos { background: var(--white); }
+    .recursos-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .recurso-card {
+      border: 1px solid var(--rule); border-radius: 6px; padding: 1.5rem;
+      background: var(--bg); display: flex; gap: 1rem; align-items: flex-start;
+      transition: box-shadow .25s, border-color .25s; text-decoration: none; color: inherit;
+    }
+    .recurso-card:hover { box-shadow: 0 6px 24px rgba(42,122,191,.1); border-color: var(--sky); }
+    .recurso-ico {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--sky-pale); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; color: var(--sky);
+    }
+    .recurso-ico svg { width: 22px; height: 22px; }
+    .recurso-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 700; color: var(--sky-dk); margin-bottom: .25rem;
+    }
+    .recurso-card p { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+    .recurso-link { font-size: .72rem; color: var(--sky); font-weight: 600; margin-top: .4rem; display: block; }
+
+    /* CONTACTO */
+    #contacto { background: linear-gradient(135deg, #0f1e2d 0%, var(--sky-dk) 100%); color: var(--white); }
+    .contacto-layout {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+      margin-top: 3rem; align-items: start;
+    }
+    .contacto-info .sec-label { color: var(--yellow); }
+    .contacto-info .sec-label::before { background: var(--yellow); }
+    .contacto-info h2 { color: var(--white); }
+    .contacto-info > p { margin-top: .8rem; color: rgba(255,255,255,.65); font-size: .9rem; line-height: 1.7; }
+    .social-links { margin-top: 2.5rem; display: flex; flex-direction: column; gap: .9rem; }
+    .social-link {
+      display: flex; align-items: center; gap: 1rem; text-decoration: none;
+      color: rgba(255,255,255,.8); font-size: .88rem; transition: color .2s;
+      padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .social-link:hover { color: var(--yellow); }
+    .social-icon {
+      width: 38px; height: 38px; border-radius: 4px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7); transition: background .2s, color .2s;
+    }
+    .social-icon svg { width: 17px; height: 17px; }
+    .social-link:hover .social-icon { background: rgba(240,192,64,.2); border-color: rgba(240,192,64,.4); color: var(--yellow); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; }
+    .form-group label { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 4px; padding: .8rem 1rem;
+      color: var(--white); font-family: 'Outfit', sans-serif; font-size: .88rem;
+      outline: none; transition: border-color .25s; resize: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--yellow); }
+    .form-group select option { background: #1a3a5c; }
+    .form-group textarea { min-height: 110px; }
+
+    /* FOOTER */
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,.35); text-decoration: none; font-size: .72rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--yellow); }
+    .footer-ai-note { font-size: .58rem; color: rgba(255,255,255,.15); width: 100%; text-align: center; padding-top: .5rem; border-top: 1px solid rgba(255,255,255,.05); letter-spacing: .04em; }
+
+    /* ANIMATIONS */
+    @keyframes up { to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .temas-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .sobre-layout, .contacto-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: .7rem; }
+      .hero-stat-cards { display: none; }
+      .hero-globe-wrap { opacity: .25; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 1.2rem; }
+      .hero { padding: 0 1.2rem 5rem; }
+      section { padding: 4rem 1.2rem; }
+      footer { padding: 1.5rem 1.2rem; flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .nav-links a:not(:first-child):not(:last-child) { display: none; }
+      .temas-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
+        <circle cx="18" cy="18" r="13" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <ellipse cx="18" cy="18" rx="13" ry="5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <ellipse cx="18" cy="18" rx="5" ry="13" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <ellipse cx="18" cy="13" rx="10" ry="3.5" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>
+        <rect x="0" y="31" width="36" height="5" fill="#f0c040"/>
+        <text x="18" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#f0c040">P</text>
+      </svg>
+    </div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#temas">Temas</a>
+    <a href="#publicaciones">Publicaciones</a>
+    <a href="#sobre-proyecto">Sobre el proyecto</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-arc"></div>
+  <div class="hero-arc"></div>
+  <div class="hero-arc"></div>
+
+  <!-- Decorative globe wireframe -->
+  <div class="hero-globe-wrap" aria-hidden="true">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="145" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="190" ry="62" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="190" ry="108" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="190" ry="158" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="62" ry="190" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="108" ry="190" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="158" ry="190" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="200" y1="10" x2="200" y2="390" stroke="rgba(240,192,64,.07)" stroke-width="1"/>
+      <line x1="10" y1="200" x2="390" y2="200" stroke="rgba(240,192,64,.07)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="4" fill="rgba(240,192,64,.45)"/>
+      <circle cx="200" cy="10"  r="2.5" fill="rgba(255,255,255,.12)"/>
+      <circle cx="200" cy="390" r="2.5" fill="rgba(255,255,255,.12)"/>
+      <circle cx="285" cy="108" r="3" fill="rgba(240,192,64,.28)"/>
+      <circle cx="135" cy="275" r="2" fill="rgba(255,255,255,.18)"/>
+      <circle cx="318" cy="248" r="2" fill="rgba(255,255,255,.14)"/>
+      <line x1="200" y1="200" x2="285" y2="108" stroke="rgba(240,192,64,.12)" stroke-width="1" stroke-dasharray="3,4"/>
+      <line x1="200" y1="200" x2="135" y2="275" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="3,4"/>
+    </svg>
+  </div>
+
+  <!-- Floating stat cards -->
+  <div class="hero-stat-cards" aria-hidden="true">
+    <div class="hero-stat-card">
+      <div class="hsc-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div class="hsc-label">Análisis Global</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hsc-num">6</div>
+      <div class="hsc-label">Ejes temáticos</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hsc-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <div class="hsc-label">Consultoría</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">🌐 Política Internacional · Geopolítica · RRII</div>
+    <h1>Espacio<br><em>POLEX</em></h1>
+    <p class="hero-sub">
+      Análisis riguroso sobre política exterior, geopolítica global y relaciones internacionales contemporáneas. Un espacio para pensar el mundo con evidencia y perspectiva crítica.
+    </p>
+    <div class="hero-cta">
+      <a href="#publicaciones" class="btn btn-yellow">Ver publicaciones</a>
+      <a href="#sobre-proyecto" class="btn btn-ghost">Sobre el proyecto</a>
+    </div>
+    <p class="hero-ai-note">El contenido de este sitio puede estar generado parcial o totalmente por inteligencia artificial.</p>
+  </div>
+  <div class="scroll-hint">Explorar</div>
+</section>
+
+<!-- TEMAS -->
+<section id="temas">
+  <div class="reveal">
+    <span class="sec-label">Áreas temáticas</span>
+    <h2 class="sec-title">Ejes de análisis</h2>
+    <p class="sec-desc">Las publicaciones y servicios de Espacio POLEX se organizan en torno a dos grandes pilares: la producción editorial y la consultoría especializada.</p>
+  </div>
+
+  <div class="temas-split">
+    <!-- SECCIÓN EDITORIAL -->
+    <div class="temas-subsec reveal">
+      <div class="temas-subsec-label">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Sección Editorial
+      </div>
+      <div class="temas-grid">
+        <div class="tema-card reveal">
+          <div class="tema-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Geopolítica Global</h3>
+          <p>Análisis del poder, el territorio y los conflictos que reconfiguran el orden mundial en el siglo XXI.</p>
+        </div>
+        <div class="tema-card reveal">
+          <div class="tema-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Relaciones Internacionales</h3>
+          <p>Teorías y dinámicas de los vínculos entre Estados, organismos multilaterales y actores no estatales.</p>
+        </div>
+        <div class="tema-card reveal">
+          <div class="tema-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          </div>
+          <h3>Política Exterior</h3>
+          <p>Decisiones, estrategias y condicionantes de la inserción internacional de los Estados.</p>
+        </div>
+        <div class="tema-card reveal">
+          <div class="tema-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Seguridad Internacional</h3>
+          <p>Conflictos armados, disuasión, terrorismo y los nuevos desafíos a la paz y la estabilidad.</p>
+        </div>
+        <div class="tema-card reveal">
+          <div class="tema-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Economía Política Internacional</h3>
+          <p>Comercio, finanzas globales, sanciones y la intersección entre poder y mercados.</p>
+        </div>
+        <div class="tema-card reveal">
+          <div class="tema-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          </div>
+          <h3>América Latina en el Mundo</h3>
+          <p>La inserción regional, los bloques de integración y el papel de Latinoamérica en la arena global.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSULTORÍA -->
+    <div class="temas-subsec reveal">
+      <div class="temas-subsec-label">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Consultoría
+      </div>
+      <div class="consultoria-grid">
+        <div class="cons-card reveal">
+          <div class="cons-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          </div>
+          <div>
+            <h3>Internacionalización Pública</h3>
+            <p>Acompañamos a municipios y organismos del Estado en el diseño de estrategias de proyección internacional, acceso a fondos y vinculación con organismos multilaterales.</p>
+          </div>
+        </div>
+        <div class="cons-card reveal">
+          <div class="cons-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <div>
+            <h3>Paradiplomacia</h3>
+            <p>Asesoramos a gobiernos subnacionales en la construcción de vínculos con actores internacionales: ciudades hermanas, redes globales y cooperación descentralizada.</p>
+          </div>
+        </div>
+        <div class="cons-card reveal">
+          <div class="cons-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div>
+            <h3>Internacionalización de Empresas</h3>
+            <p>Proveemos inteligencia geopolítica y análisis de riesgo para empresas que operan o planean expandirse en mercados internacionales complejos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICACIONES -->
+<section id="publicaciones">
+  <div class="reveal">
+    <span class="sec-label">Últimas publicaciones</span>
+    <h2 class="sec-title">Análisis & Artículos</h2>
+    <p class="sec-desc">Artículos de opinión, análisis de tendencias, resúmenes de noticias y newsletters sobre la agenda internacional.</p>
+  </div>
+
+  <div class="pub-filters reveal">
+    <button class="filter-btn active" onclick="filterPubs(this,'all')">Todos</button>
+    <button class="filter-btn" onclick="filterPubs(this,'opinion')">Opinión</button>
+    <button class="filter-btn" onclick="filterPubs(this,'tendencias')">Tendencias</button>
+    <button class="filter-btn" onclick="filterPubs(this,'resumen')">Resúmenes</button>
+    <button class="filter-btn" onclick="filterPubs(this,'newsletter')">Newsletter</button>
+  </div>
+
+  <div class="pub-grid" id="pubGrid">
+    <!-- PUBLICACIONES_INICIO -->
+    <div class="pub-card reveal" data-type="resumen">
+      <div class="pub-card-top">
+        <span class="pub-type">Resumen de noticias</span>
+        <h3>Resumen Noticioso Internacional — 22-23 de abril de 2026</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>El conflicto entre Estados Unidos e Irán, iniciado el 28 de febrero, continúa dominando la agenda internacional con consecuencias que se extienden mucho más allá del teatro de operaciones. El martes, …</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Internacional</span>
+          <span>23 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-23/resumen.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <div class="pub-card reveal" data-type="tendencias">
+      <div class="pub-card-top">
+        <span class="pub-type">Análisis de tendencias</span>
+        <h3>El mundo en tensión: cinco tendencias que definen el orden internacional en abril de 2026</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>El conflicto iniciado el 28 de febrero entre Estados Unidos e Irán ha dejado de ser una crisis regional para convertirse en el principal perturbador del sistema económico internacional. Los artículos …</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Geopolítica</span>
+          <span>23 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-23/tendencias.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <div class="pub-card reveal" data-type="opinion">
+      <div class="pub-card-top">
+        <span class="pub-type">Artículo de opinión</span>
+        <h3>El mundo paga la guerra de Trump en Irán, pero Washington no escucha la factura</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>Hay un dato que debería detener a cualquier lector antes de que forme una opinión sobre la guerra entre Estados Unidos e Irán: el precio de alquilar un carril en el Canal de Panamá ha llegado a nivele…</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Opinión</span>
+          <span>23 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-23/opinion.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <div class="pub-card reveal" data-type="newsletter">
+      <div class="pub-card-top">
+        <span class="pub-type">Newsletter</span>
+        <h3>El Estrecho en Llamas — 23 de abril de 2026</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>El conflicto entre Estados Unidos e Irán —iniciado el 28 de febrero— sigue siendo la fuerza gravitacional que reorganiza la política y la economía globales. Esta semana, la tensión alcanzó un nuevo pi…</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Newsletter</span>
+          <span>23 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-23/newsletter.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <!-- PUBLICACIONES_FIN -->
+  </div>
+
+  <div class="pub-cta reveal">
+    <a href="#" class="btn btn-yellow" style="display:inline-block;">Ver todas las publicaciones</a>
+  </div>
+</section>
+
+<!-- SOBRE EL PROYECTO -->
+<section id="sobre-proyecto">
+  <div class="sobre-layout">
+    <div class="proyecto-logo-col reveal">
+      <div class="proyecto-logo-ring">
+        <svg viewBox="0 0 134 134" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Espacio POLEX">
+          <circle cx="67" cy="67" r="52" fill="rgba(42,122,191,0.18)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+          <ellipse cx="67" cy="67" rx="52" ry="19" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          <ellipse cx="67" cy="67" rx="19" ry="52" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          <ellipse cx="67" cy="67" rx="38" ry="52" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <ellipse cx="67" cy="47" rx="42" ry="15" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <ellipse cx="67" cy="87" rx="42" ry="15" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+          <text x="67" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="56" font-weight="bold" fill="#f0c040" opacity="0.88">P</text>
+          <path d="M15 67 Q67 118 119 67" fill="none" stroke="rgba(240,192,64,0.25)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="proyecto-pillars">
+        <div class="pilar">
+          <div class="pilar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="pilar-label">Investigación</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="pilar-label">Editorial</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="pilar-label">Consultoría</div>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-text reveal">
+      <span class="sec-label">Sobre el proyecto</span>
+      <h2 class="sec-title" style="color:#fff;">Espacio POLEX</h2>
+      <p class="bio">
+        Espacio POLEX es un proyecto de comunicación e investigación impulsado por un equipo de profesionales de las Relaciones Internacionales con amplia experiencia trabajando con municipios, organismos públicos y empresas privadas. Nuestra misión es producir análisis riguroso y accesible sobre política internacional y geopolítica global, combinando el instrumental teórico de las ciencias sociales con una perspectiva aplicada a los desafíos del presente.
+      </p>
+      <p class="bio" style="margin-top:.9rem;">
+        Desde la sección editorial, ofrecemos artículos de opinión, resúmenes noticiosos y análisis de tendencias para audiencias que buscan contexto y profundidad. Desde la consultoría, acompañamos a actores públicos y privados en sus procesos de internacionalización, paradiplomacia y estrategia global, con soluciones diseñadas a la medida de cada organización.
+      </p>
+      <div class="skills-list">
+        <span class="skill-tag">Política Exterior</span>
+        <span class="skill-tag">Análisis Geopolítico</span>
+        <span class="skill-tag">Teorías de RRII</span>
+        <span class="skill-tag">Seguridad Internacional</span>
+        <span class="skill-tag">Integración Regional</span>
+        <span class="skill-tag">Paradiplomacia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="reveal">
+    <span class="sec-label">Lecturas & herramientas</span>
+    <h2 class="sec-title">Recursos útiles</h2>
+    <p class="sec-desc">Bases de datos, publicaciones académicas y organismos internacionales de referencia para el estudio de la política global.</p>
+  </div>
+  <div class="recursos-grid">
+    <a href="https://www.cfr.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+      </div>
+      <div>
+        <h4>Council on Foreign Relations</h4>
+        <p>Think tank líder en análisis de política exterior estadounidense y relaciones internacionales.</p>
+        <span class="recurso-link">cfr.org →</span>
+      </div>
+    </a>
+    <a href="https://www.chathamhouse.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <h4>Chatham House</h4>
+        <p>Instituto Real de Asuntos Internacionales con sede en Londres, referencia global en RRII.</p>
+        <span class="recurso-link">chathamhouse.org →</span>
+      </div>
+    </a>
+    <a href="https://www.crisisgroup.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <h4>International Crisis Group</h4>
+        <p>Monitoreo y análisis de conflictos armados y crisis políticas en todo el mundo.</p>
+        <span class="recurso-link">crisisgroup.org →</span>
+      </div>
+    </a>
+    <a href="https://www.un.org/es/" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </div>
+      <div>
+        <h4>Naciones Unidas</h4>
+        <p>Documentos oficiales, resoluciones e informes de los principales organismos del sistema ONU.</p>
+        <span class="recurso-link">un.org →</span>
+      </div>
+    </a>
+    <a href="https://www.sipri.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div>
+        <h4>SIPRI</h4>
+        <p>Instituto Internacional de Estudios para la Paz de Estocolmo: datos sobre armamentos y conflictos.</p>
+        <span class="recurso-link">sipri.org →</span>
+      </div>
+    </a>
+    <a href="https://www.flacso.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div>
+        <h4>FLACSO</h4>
+        <p>Referencia académica latinoamericana en ciencias sociales, política y relaciones internacionales.</p>
+        <span class="recurso-link">flacso.org →</span>
+      </div>
+    </a>
+    <a href="https://www.cepal.org/es" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <div>
+        <h4>CEPAL</h4>
+        <p>Comisión Económica para América Latina y el Caribe: datos, informes y análisis regionales.</p>
+        <span class="recurso-link">cepal.org →</span>
+      </div>
+    </a>
+    <a href="https://www.foreignaffairs.com" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div>
+        <h4>Foreign Affairs</h4>
+        <p>La publicación de referencia del Council on Foreign Relations sobre política y economía internacional.</p>
+        <span class="recurso-link">foreignaffairs.com →</span>
+      </div>
+    </a>
+    <a href="https://www.realinstitutoelcano.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div>
+        <h4>Real Instituto Elcano</h4>
+        <p>Think tank español de referencia en política exterior, seguridad y relaciones exteriores de España e Iberoamérica.</p>
+        <span class="recurso-link">realinstitutoelcano.org →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-layout">
+    <div class="contacto-info reveal">
+      <span class="sec-label">Escribinos</span>
+      <h2 class="sec-title">Contacto</h2>
+      <p>¿Querés colaborar, comentar un análisis o proponer un tema? ¿Tu municipio o empresa necesita asesoramiento en internacionalización o estrategia geopolítica? Estamos disponibles para consultorías, intercambios académicos y proyectos de investigación.</p>
+      <div class="social-links">
+        <a href="mailto:espaciopolex@gmail.com" class="social-link">
+          <div class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <span>espaciopolex@gmail.com</span>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre" />
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="tu@correo.com" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Motivo de contacto</label>
+        <select>
+          <option value="" disabled selected>Seleccioná una opción</option>
+          <option>Colaboración académica</option>
+          <option>Comentario sobre publicación</option>
+          <option>Consultoría para entes públicos</option>
+          <option>Consultoría para empresas</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="Contanos de qué se trata..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-yellow" style="align-self:flex-start;">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+  <div class="footer-links">
+    <a href="#temas">Temas</a>
+    <a href="#publicaciones">Publicaciones</a>
+    <a href="#sobre-proyecto">Sobre el proyecto</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <p class="footer-ai-note">El contenido de este sitio puede estar generado parcial o totalmente por inteligencia artificial.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function filterPubs(btn, type) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pub-card').forEach(card => {
+      card.style.display = (type === 'all' || card.dataset.type === type) ? '' : 'none';
+    });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = '¡Mensaje enviado! ✓';
+    btn.style.background = '#3a9a5c';
+    setTimeout(() => { btn.textContent = 'Enviar mensaje'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+
+  document.querySelectorAll('.tema-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.08}s`);
+  document.querySelectorAll('.cons-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.1}s`);
+  document.querySelectorAll('.pub-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.07}s`);
+  document.querySelectorAll('.recurso-card').forEach((c, i) => c.style.transitionDelay = `${i * 0.06}s`);
+</script>
+
+</body>
+</html>

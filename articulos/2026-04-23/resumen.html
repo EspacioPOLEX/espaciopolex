@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumen Noticioso Internacional — 22-23 de abril de 2026 · Espacio POLEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#2a7abf; --sky-dk:#1a5a9a; --sky-lt:#d6eaf8; --sky-pale:#eef6fc;
+      --white:#ffffff; --yellow:#f0c040; --yellow-dk:#d4a415;
+      --ink:#0f1923; --ink-mid:#2c3e50; --muted:#6b7f90; --rule:#cce0f0; --bg:#f7fafd;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky); box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px; background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    .nav-logo-mark::after {
+      content: 'P'; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    .nav-logo-mark::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--yellow);
+    }
+    .nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--sky-dk); letter-spacing: .04em; }
+    .nav-wordmark span { color: var(--yellow-dk); }
+    .nav-back {
+      text-decoration: none; color: var(--ink-mid); font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: .4rem; transition: color .2s;
+    }
+    .nav-back:hover { color: var(--sky-dk); }
+
+    .article-hero {
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      padding: 8rem 5vw 4rem; position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .article-type-badge {
+      display: inline-block; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .25rem .8rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .article-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      color: rgba(255,255,255,.6); font-size: .78rem;
+    }
+    .article-meta-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      padding: .2rem .7rem; border-radius: 20px; color: rgba(255,255,255,.8); font-size: .72rem;
+    }
+
+    /* AdSense slots */
+    .ad-slot {
+      background: var(--sky-pale); border: 1px dashed var(--rule);
+      border-radius: 4px; padding: 1rem; text-align: center;
+      color: var(--muted); font-size: .75rem; margin: 2rem 0;
+      min-height: 90px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .article-body {
+      max-width: 800px; margin: 0 auto; padding: 3rem 5vw 5rem;
+    }
+    .article-body h1, .article-body h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      color: var(--sky-dk); margin: 2rem 0 .8rem; line-height: 1.2;
+    }
+    .article-body h1 { font-size: 2rem; }
+    .article-body h2 { font-size: 1.6rem; border-bottom: 2px solid var(--sky-lt); padding-bottom: .4rem; }
+    .article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink-mid); margin: 1.5rem 0 .5rem; }
+    .article-body p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-mid); }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { font-style: italic; color: var(--ink-mid); }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.2rem 1.5rem; }
+    .article-body li { margin-bottom: .5rem; font-size: 1rem; color: var(--ink-mid); line-height: 1.7; }
+    .article-body blockquote {
+      border-left: 4px solid var(--yellow); margin: 1.5rem 0;
+      padding: .8rem 1.2rem; background: var(--sky-pale); border-radius: 0 4px 4px 0;
+      font-style: italic; color: var(--ink-mid);
+    }
+    .article-body hr { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--sky); font-weight: 600; font-size: .85rem;
+      margin-bottom: 2rem; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--yellow-dk); }
+
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-brand">
+    <div class="nav-logo-mark"></div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <a href="../../index.html#publicaciones" class="nav-back">← Volver a publicaciones</a>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-content">
+    <span class="article-type-badge">Resumen de noticias</span>
+    <h1>Resumen Noticioso Internacional — 22-23 de abril de 2026</h1>
+    <div class="article-meta">
+      <span class="article-meta-tag">🌐 Espacio POLEX</span>
+      <span>23 de abril de 2026</span>
+      <span class="article-meta-tag">Internacional</span>
+    </div>
+  </div>
+</div>
+
+<div class="article-body">
+  <a href="../../index.html#publicaciones" class="back-btn">← Volver a publicaciones</a>
+
+  <!-- ADSENSE: TOP — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <h1>Resumen Noticioso Internacional — 22-23 de abril de 2026</h1>
+<hr />
+<h2>Guerra en el Golfo Pérsico: El Estrecho de Ormuz, epicentro de la crisis global</h2>
+<p>El conflicto entre Estados Unidos e Irán, iniciado el 28 de febrero, continúa dominando la agenda internacional con consecuencias que se extienden mucho más allá del teatro de operaciones. El martes, el presidente Trump anunció una extensión indefinida del alto al fuego con Irán, citando una solicitud de Pakistán para retrasar nuevas acciones militares. Sin embargo, apenas horas después, las Fuerzas de la Guardia Revolucionaria iraní dispararon contra tres embarcaciones en el Estrecho de Ormuz y confiscaron dos de ellas, agravando las tensiones y poniendo en duda la viabilidad del cese de hostilidades, según informaron <em>South China Morning Post</em> y <em>The Washington Post</em>.</p>
+<p>Las consecuencias económicas del bloqueo son severas. El Pentágono informó al Congreso en sesión clasificada que despejar las minas del estrecho podría tomar hasta seis meses, lo que sugiere que los precios del combustible se mantendrán elevados al menos hasta las elecciones de medio término. Según el <em>Financial Times</em>, los compradores asiáticos de crudo occidental han elevado sus ofertas en el Canal de Panamá a niveles cinco veces superiores a los registrados antes del conflicto. El Senado estadounidense rechazó por quinta ocasión una iniciativa demócrata para limitar los poderes de guerra de Trump en relación con Irán, según <em>Politico</em>, aunque algunos republicanos comienzan a observar de cerca los plazos constitucionales sobre poderes de guerra.</p>
+<p>El debate político interno en Washington es intenso. El senador republicano Roger Marshall (Kansas) defendió que Estados Unidos debe "terminar el trabajo" para evitar una Irán nuclear, mientras que la senadora demócrata Tina Smith (Minnesota) denunció que el conflicto genera "enorme incertidumbre económica" para agricultores y consumidores. Un indicador insólito de la disrupción global: la empresa malaya Karex, mayor productora de condones del mundo con más de 5.000 millones de unidades anuales, anunció aumentos de precios de entre el 20% y el 30% por las interrupciones en la cadena de suministro derivadas de la guerra.</p>
+<hr />
+<h2>Geopolítica y alianzas: tensiones en múltiples frentes</h2>
+<p>La relación entre Washington y sus aliados atraviesa una fase de redefinición forzosa. El <em>Financial Times</em> reportó que la alianza entre Estados Unidos y Corea del Sur está bajo presión, con Washington advirtiendo sobre el intercambio de inteligencia. En paralelo, Trump evalúa consecuencias para aliados de la OTAN que no considera "modelos", según <em>Politico</em>, en una señal de que las amenazas de condicionar la solidaridad atlántica a umbrales de gasto son cada vez más concretas.</p>
+<p>En el frente asiático, Japón formalizó un giro histórico al levantar su prohibición de exportar armas letales, vigente desde la posguerra, habilitando ventas a 17 países en un contexto de creciente tensión regional, informó <em>The Washington Post</em>. Por su parte, el presidente de Taiwán, Lai Ching-te, canceló su visita a Esuatini —el único aliado africano de la isla— después de que Seychelles, Mauricio y Madagascar revocaran permisos de sobrevuelo bajo "intensa presión" de China, según <em>The Guardian</em>. La maniobra fue interpretada por Taipéi como una nueva demostración del poder de coacción diplomática de Pekín.</p>
+<p>Rusia, en tanto, aparece como beneficiaria indirecta del conflicto: el alto precio del petróleo y el alivio relativo de sanciones generan ganancias para Moscú en plena guerra en Ucrania, según un análisis de <em>Foreign Policy</em>. En ese contexto, la Unión Europea desbloqueó un préstamo de 90.000 millones de euros para Kiev tras la caída del gobierno de Viktor Orbán en Hungría, su principal obstáculo, y aprobó un vigésimo paquete de sanciones contra Rusia, informó <em>Deutsche Welle</em>.</p>
+<hr />
+<h2>Comercio y tecnología: controles a China y tensiones en América del Norte</h2>
+<p>El Comité de Asuntos Exteriores de la Cámara de Representantes de Estados Unidos aprobó en sesión bipartidista un conjunto de proyectos de ley para restringir exportaciones de tecnología de inteligencia artificial a China, según <em>Bloomberg</em>. La iniciativa refleja una creciente presión legislativa que va más allá de lo que la administración Trump ha implementado hasta ahora en materia de controles tecnológicos.</p>
+<p>Las tensiones comerciales con Canadá también escalan. El primer ministro Mark Carney rechazó públicamente la exigencia de Washington de una "tarifa de entrada" previa a las negociaciones sobre el acuerdo de libre comercio norteamericano, afirmando que Estados Unidos "no puede dictar los términos" de las conversaciones, reportó <em>South China Morning Post</em>.</p>
+<hr />
+<h2>América Latina: Peru, México y la influencia de Washington</h2>
+<p>Peru vivió una semana de turbulencia política vinculada directamente a la presión de Washington. Dos ministros —de Relaciones Exteriores y de Defensa— renunciaron en protesta por la decisión del presidente interino de posponer la compra de 24 cazas F-16 por 3.500 millones de dólares. Finalmente, el gobierno peruano revirtió su posición y formalizó el contrato, según <em>Bloomberg</em> y <em>South China Morning Post</em>.</p>
+<p>En México, la relación bilateral con Washington enfrenta dos vectores de tensión simultáneos. La muerte de funcionarios de la CIA durante una operación en el norte del país para desmantelar un laboratorio de drogas recrudeció las fricciones de seguridad, con la presidenta Claudia Sheinbaum afirmando que su gobierno desconocía su presencia. Al mismo tiempo, Sheinbaum evalúa designar al titular de dos bancos de desarrollo nacionales como nuevo embajador en Washington, en un momento clave de las negociaciones comerciales, según <em>Bloomberg</em>.</p>
+<hr />
+<h2>Europa y multilateralismo</h2>
+<p>El líder de Progressive Bulgaria, el partido del presidente Rumen Radev, ganó las elecciones parlamentarias con el 87% del escrutinio contabilizado, según la BBC. En el Líbano, Francia confirmó la muerte de un segundo soldado de sus fuerzas de paz de la ONU por heridas sufridas en una emboscada atribuida a Hezbolá, informó el presidente Macron. Turquía intensifica sus esfuerzos diplomáticos: el presidente Erdogan se reunió con el secretario general de la OTAN mientras Ucrania solicita a Ankara que acoja conversaciones a nivel de líderes con Rusia, según <em>Al Jazeera</em>.</p>
+
+  <!-- ADSENSE: BOTTOM — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <a href="../../index.html#publicaciones" class="back-btn" style="margin-top:1rem;">← Volver a publicaciones</a>
+</div>
+
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+</footer>
+
+</body>
+</html>
