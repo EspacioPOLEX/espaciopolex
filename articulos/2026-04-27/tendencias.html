@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El mundo en tensión: cinco fracturas que reconfiguran el orden global · Espacio POLEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#2a7abf; --sky-dk:#1a5a9a; --sky-lt:#d6eaf8; --sky-pale:#eef6fc;
+      --white:#ffffff; --yellow:#f0c040; --yellow-dk:#d4a415;
+      --ink:#0f1923; --ink-mid:#2c3e50; --muted:#6b7f90; --rule:#cce0f0; --bg:#f7fafd;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky); box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px; background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .nav-logo-mark svg { display: block; }
+    .nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--sky-dk); letter-spacing: .04em; }
+    .nav-wordmark span { color: var(--yellow-dk); }
+    .nav-back {
+      text-decoration: none; color: var(--ink-mid); font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: .4rem; transition: color .2s;
+    }
+    .nav-back:hover { color: var(--sky-dk); }
+
+    .article-hero {
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      padding: 8rem 5vw 4rem; position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .article-type-badge {
+      display: inline-block; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .25rem .8rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .article-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      color: rgba(255,255,255,.6); font-size: .78rem;
+    }
+    .article-meta-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      padding: .2rem .7rem; border-radius: 20px; color: rgba(255,255,255,.8); font-size: .72rem;
+    }
+
+    /* AdSense slots */
+    .ad-slot {
+      background: var(--sky-pale); border: 1px dashed var(--rule);
+      border-radius: 4px; padding: 1rem; text-align: center;
+      color: var(--muted); font-size: .75rem; margin: 2rem 0;
+      min-height: 90px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .article-body {
+      max-width: 800px; margin: 0 auto; padding: 3rem 5vw 5rem;
+    }
+    .article-body h1, .article-body h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      color: var(--sky-dk); margin: 2rem 0 .8rem; line-height: 1.2;
+    }
+    .article-body h1 { font-size: 2rem; }
+    .article-body h2 { font-size: 1.6rem; border-bottom: 2px solid var(--sky-lt); padding-bottom: .4rem; }
+    .article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink-mid); margin: 1.5rem 0 .5rem; }
+    .article-body p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-mid); }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { font-style: italic; color: var(--ink-mid); }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.2rem 1.5rem; }
+    .article-body li { margin-bottom: .5rem; font-size: 1rem; color: var(--ink-mid); line-height: 1.7; }
+    .article-body blockquote {
+      border-left: 4px solid var(--yellow); margin: 1.5rem 0;
+      padding: .8rem 1.2rem; background: var(--sky-pale); border-radius: 0 4px 4px 0;
+      font-style: italic; color: var(--ink-mid);
+    }
+    .article-body hr { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--sky); font-weight: 600; font-size: .85rem;
+      margin-bottom: 2rem; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--yellow-dk); }
+
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-brand">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
+        <circle cx="18" cy="18" r="13" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <ellipse cx="18" cy="18" rx="13" ry="5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <ellipse cx="18" cy="18" rx="5" ry="13" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <ellipse cx="18" cy="13" rx="10" ry="3.5" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>
+        <rect x="0" y="31" width="36" height="5" fill="#f0c040"/>
+        <text x="18" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#f0c040">P</text>
+      </svg>
+    </div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <a href="../../index.html#publicaciones" class="nav-back">← Volver a publicaciones</a>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-content">
+    <span class="article-type-badge">Análisis de tendencias</span>
+    <h1>El mundo en tensión: cinco fracturas que reconfiguran el orden global</h1>
+    <div class="article-meta">
+      <span class="article-meta-tag">🌐 Espacio POLEX</span>
+      <span>27 de abril de 2026</span>
+      <span class="article-meta-tag">Geopolítica</span>
+    </div>
+  </div>
+</div>
+
+<div class="article-body">
+  <a href="../../index.html#publicaciones" class="back-btn">← Volver a publicaciones</a>
+
+  <!-- ADSENSE: TOP — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <h1>El mundo en tensión: cinco fracturas que reconfiguran el orden global</h1>
+<h2>1. La guerra contra Irán como eje reorganizador de las alianzas occidentales</h2>
+<p>Ningún otro acontecimiento del corpus genera más ramificaciones geopolíticas que el conflicto entre Estados Unidos e Israel contra Irán. Lo que los artículos revelan, en conjunto, no es solo una guerra en curso, sino un catalizador que está redibujando los contornos de las alianzas internacionales. El memorando interno del Pentágono —filtrado y reportado por <em>Foreign Policy</em>, <em>The Guardian</em> y <em>BBC News</em>— proponía suspender a España de la OTAN y revisar el respaldo estadounidense a la soberanía británica sobre las Malvinas como castigo por insuficiente apoyo al esfuerzo bélico. Aunque la OTAN aclaró que no existen mecanismos para expulsar miembros, la amenaza misma es reveladora: Washington trata las alianzas como instrumentos de coerción transaccional.</p>
+<p>Paralelamente, las negociaciones de paz están paralizadas. Trump canceló la misión de sus enviados, Irán rehúsa negociar bajo amenaza, y el canciller iraní Araghchi viaja a Moscú en busca de respaldo ruso. El conflicto ha entrado en una fase de guerra de posiciones diplomáticas que, sin un mecanismo de salida claro, amenaza con cronificarse. Las implicaciones son profundas: si Washington castiga a aliados europeos por no sumarse a guerras no declaradas colectivamente, la credibilidad del multilateralismo atlántico queda bajo sospecha estructural.</p>
+<hr />
+<h2>2. El rearme global como nueva normalidad y sus riesgos sistémicos</h2>
+<p>El informe del SIPRI documentado por <em>Deutsche Welle</em> confirma que el gasto militar mundial alcanzó un récord histórico en 2025 y que la tendencia continuará. Este dato no es aislado: el corpus lo contextualiza con múltiples vectores. Alemania debate el retorno al servicio militar obligatorio. Rusia y Corea del Norte formalizan un acuerdo de cooperación militar de largo plazo, inaugurando incluso un memorial a soldados norcoreanos caídos en Ucrania. Japón, afectado por la crisis energética derivada de la guerra contra Irán, ajusta su política doméstica y explora alianzas alternativas de suministro.</p>
+<p>La coherencia que emerge de estos datos es inquietante: el mundo no está en una coyuntura de conflicto pasajero, sino en una reconfiguración estructural del paradigma de seguridad. Las alianzas tradicionales pierden coherencia —como analiza <em>South China Morning Post</em> respecto a los sistemas de seguridad liderados por Estados Unidos en Asia— mientras proliferan acuerdos bilaterales de defensa paralelos al orden institucional de posguerra. El riesgo sistémico no es solo el armamentismo en sí, sino la ausencia de arquitecturas colectivas capaces de contener su escalada.</p>
+<hr />
+<h2>3. La erosión del dominio dólar y la reconfiguración de las cadenas logísticas globales</h2>
+<p>Dos artículos del <em>South China Morning Post</em> apuntan a una transformación silenciosa pero de largo alcance. Por un lado, la guerra en Medio Oriente está elevando el perfil estratégico de la red ferroviaria China-Europa como alternativa real a las rutas marítimas perturbadas. Por otro, la cobertura sobre el desplazamiento gradual del dólar documenta cómo la visita del príncipe heredero de Abu Dabi a Pekín, el papel de Pakistán como mediador en la diplomacia iraní y la presión de Washington sobre compradores de petróleo iraní están convergiendo hacia un uso creciente del yuan en transacciones energéticas.</p>
+<p>No se trata del gran reemplazo del "petroyuan", como aclara el propio análisis, sino de un deslizamiento más sutil: la acumulación de excepciones y acuerdos bilaterales que erosionan la hegemonía del dólar en los márgenes. Australia, por su parte, rechaza un impuesto a las exportaciones de gas y refuerza acuerdos de suministro con aliados asiáticos, otra señal de que la seguridad energética está desplazando al libre mercado como principio organizador del comercio. La guerra iraní, en este sentido, no es solo un conflicto militar: es un acelerador de la desglobalización selectiva.</p>
+<hr />
+<h2>4. Democracias bajo presión: elecciones, oposiciones y la fragilidad de los sistemas políticos</h2>
+<p>El corpus registra simultáneamente la caída de Viktor Orbán en Hungría tras una derrota aplastante, la fusión de los partidos de Lapid y Bennett para desafiar a Netanyahu en Israel, y el atentado contra Trump en la cena de corresponsales. Superficialmente dispares, estos hechos comparten un sustrato: las democracias con liderazgos polarizantes están experimentando presiones de legitimidad en varios frentes al mismo tiempo.</p>
+<p>Orbán, el gran referente del "iliberal" europeo, pierde el poder después de más de una década. Netanyahu enfrenta una oposición unificada en un contexto donde los objetivos declarados de la guerra no se han cumplido y la opinión pública israelí muestra desencanto. Trump, en plena guerra y con un intento de ataque contra su persona, opera en un clima de violencia política que los medios hispanohablantes enmarcan dentro de una larga historia estadounidense de magnicidios y atentados. La convergencia de estos episodios sugiere que el momento populista y de liderazgos "fuertes" enfrenta su propio ciclo de desgaste.</p>
+<hr />
+<h2>5. Conflictos congelados que se recalientan: Ucrania, el Sahel y el Líbano</h2>
+<p>A cinco años de la invasión rusa de Ucrania, el corpus documenta un estado de ánimo interno ruso en deterioro —con las valoraciones de Putin en caída, la economía golpeada por las sanciones y el agotamiento social— mientras los ataques continúan y el aniversario de Chernóbil recuerda la dimensión nuclear latente del conflicto. En paralelo, Mali lucha por contener ataques coordinados de yihadistas y separatistas contra su régimen apoyado por Rusia, evidenciando que el modelo de seguridad que Moscú exporta al Sahel tampoco produce estabilidad. Y desde el Líbano, Israel emite órdenes de evacuación forzada en el sur mientras Hezbolá rechaza las acusaciones de Netanyahu.</p>
+<p>Lo que conecta estos focos es una dinámica compartida: conflictos que nunca se resolvieron estructuralmente y que ahora se reactivan o intensifican en un contexto de atención internacional fragmentada y recursos diplomáticos sobreextendidos. El orden que pretendía gestionar estas crisis —la ONU, la OTAN, los acuerdos de paz regionales— aparece, en este corpus, sistemáticamente desbordado.</p>
+
+  <!-- ADSENSE: BOTTOM — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <a href="../../index.html#publicaciones" class="back-btn" style="margin-top:1rem;">← Volver a publicaciones</a>
+</div>
+
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+</footer>
+
+</body>
+</html>

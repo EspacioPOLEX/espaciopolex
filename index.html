@@ -108,34 +108,11 @@
     .hero-arc:nth-child(3) { width: 85vmin; height: 85vmin; top: -30%; right: -15%; }
 
     .hero-globe-wrap {
-      position: absolute; right: 3vw; top: 50%; transform: translateY(-52%);
-      width: clamp(260px, 38vmin, 460px); height: clamp(260px, 38vmin, 460px);
+      position: absolute; right: 2vw; top: 50%; transform: translateY(-50%);
+      width: clamp(300px, 46vmin, 540px); height: clamp(300px, 46vmin, 540px);
       pointer-events: none; z-index: 0;
     }
     .hero-globe-wrap svg { width: 100%; height: 100%; }
-
-    .hero-stat-cards {
-      position: absolute; right: 5vw; bottom: 9rem;
-      display: flex; gap: .9rem; z-index: 1;
-    }
-    .hero-stat-card {
-      background: rgba(255,255,255,.11);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 8px; padding: .9rem 1.1rem; text-align: center;
-      min-width: 105px;
-      opacity: 0; animation: up .7s forwards;
-    }
-    .hero-stat-card:nth-child(1) { animation-delay: .65s; }
-    .hero-stat-card:nth-child(2) { animation-delay: .82s; }
-    .hero-stat-card:nth-child(3) { animation-delay: .99s; }
-    .hsc-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem; font-weight: 700; color: var(--yellow); line-height: 1;
-    }
-    .hsc-icon { color: var(--yellow); display: flex; justify-content: center; margin-bottom: .25rem; }
-    .hsc-icon svg { width: 20px; height: 20px; }
-    .hsc-label { font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); margin-top: .25rem; }
 
     .hero-content { position: relative; z-index: 1; max-width: 600px; }
     .hero-tag {
@@ -469,8 +446,7 @@
       .form-row { grid-template-columns: 1fr; }
       .nav-links { gap: 1rem; }
       .nav-links a { font-size: .7rem; }
-      .hero-stat-cards { display: none; }
-      .hero-globe-wrap { opacity: .25; }
+      .hero-globe-wrap { opacity: .35; }
     }
     @media (max-width: 600px) {
       nav { padding: 0 1.2rem; }
@@ -515,49 +491,88 @@
   <div class="hero-arc"></div>
   <div class="hero-arc"></div>
 
-  <!-- Decorative globe wireframe -->
+  <!-- Globe illustration -->
   <div class="hero-globe-wrap" aria-hidden="true">
-    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5"/>
-      <circle cx="200" cy="200" r="145" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-      <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-      <ellipse cx="200" cy="200" rx="190" ry="62" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-      <ellipse cx="200" cy="200" rx="190" ry="108" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-      <ellipse cx="200" cy="200" rx="190" ry="158" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-      <ellipse cx="200" cy="200" rx="62" ry="190" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
-      <ellipse cx="200" cy="200" rx="108" ry="190" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-      <ellipse cx="200" cy="200" rx="158" ry="190" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-      <line x1="200" y1="10" x2="200" y2="390" stroke="rgba(240,192,64,.07)" stroke-width="1"/>
-      <line x1="10" y1="200" x2="390" y2="200" stroke="rgba(240,192,64,.07)" stroke-width="1"/>
-      <circle cx="200" cy="200" r="4" fill="rgba(240,192,64,.45)"/>
-      <circle cx="200" cy="10"  r="2.5" fill="rgba(255,255,255,.12)"/>
-      <circle cx="200" cy="390" r="2.5" fill="rgba(255,255,255,.12)"/>
-      <circle cx="285" cy="108" r="3" fill="rgba(240,192,64,.28)"/>
-      <circle cx="135" cy="275" r="2" fill="rgba(255,255,255,.18)"/>
-      <circle cx="318" cy="248" r="2" fill="rgba(255,255,255,.14)"/>
-      <line x1="200" y1="200" x2="285" y2="108" stroke="rgba(240,192,64,.12)" stroke-width="1" stroke-dasharray="3,4"/>
-      <line x1="200" y1="200" x2="135" y2="275" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="3,4"/>
-    </svg>
-  </div>
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sphereGrad" cx="38%" cy="32%" r="62%">
+          <stop offset="0%" stop-color="#5bbde8"/>
+          <stop offset="38%" stop-color="#2478bf"/>
+          <stop offset="100%" stop-color="#0b2d52"/>
+        </radialGradient>
+        <radialGradient id="atmosphereGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="70%" stop-color="rgba(42,122,191,0)"/>
+          <stop offset="88%" stop-color="rgba(42,122,191,0.22)"/>
+          <stop offset="100%" stop-color="rgba(42,122,191,0)"/>
+        </radialGradient>
+        <clipPath id="gc"><circle cx="250" cy="250" r="188"/></clipPath>
+        <filter id="dotGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="3.5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
 
-  <!-- Floating stat cards -->
-  <div class="hero-stat-cards" aria-hidden="true">
-    <div class="hero-stat-card">
-      <div class="hsc-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      </div>
-      <div class="hsc-label">Análisis Global</div>
-    </div>
-    <div class="hero-stat-card">
-      <div class="hsc-num">6</div>
-      <div class="hsc-label">Ejes temáticos</div>
-    </div>
-    <div class="hero-stat-card">
-      <div class="hsc-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-      </div>
-      <div class="hsc-label">Consultoría</div>
-    </div>
+      <!-- Atmosphere glow -->
+      <circle cx="250" cy="250" r="242" fill="url(#atmosphereGrad)"/>
+
+      <!-- Sphere body -->
+      <circle cx="250" cy="250" r="188" fill="url(#sphereGrad)"/>
+
+      <!-- Grid lines (clipped) -->
+      <g clip-path="url(#gc)" opacity="0.28">
+        <ellipse cx="250" cy="250" rx="188" ry="58"  fill="none" stroke="#fff" stroke-width="0.9"/>
+        <ellipse cx="250" cy="250" rx="188" ry="112" fill="none" stroke="#fff" stroke-width="0.7"/>
+        <ellipse cx="250" cy="250" rx="188" ry="162" fill="none" stroke="#fff" stroke-width="0.7"/>
+        <ellipse cx="250" cy="250" rx="58"  ry="188" fill="none" stroke="#fff" stroke-width="0.9"/>
+        <ellipse cx="250" cy="250" rx="112" ry="188" fill="none" stroke="#fff" stroke-width="0.7"/>
+        <ellipse cx="250" cy="250" rx="162" ry="188" fill="none" stroke="#fff" stroke-width="0.7"/>
+      </g>
+
+      <!-- Equator — yellow accent -->
+      <ellipse cx="250" cy="250" rx="188" ry="26" clip-path="url(#gc)" fill="none" stroke="rgba(240,192,64,0.75)" stroke-width="1.6"/>
+
+      <!-- Continent blobs -->
+      <g clip-path="url(#gc)">
+        <!-- North America -->
+        <path d="M108,152 Q132,136 168,145 Q200,154 205,182 Q210,210 188,230 Q165,244 138,238 Q110,228 102,200 Q95,173 108,152Z" fill="rgba(90,170,230,0.25)" stroke="rgba(255,255,255,0.18)" stroke-width="0.9"/>
+        <!-- Europe -->
+        <path d="M246,150 Q268,142 286,154 Q304,166 300,188 Q294,208 274,214 Q252,216 240,200 Q232,183 246,150Z" fill="rgba(90,170,230,0.22)" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>
+        <!-- Asia -->
+        <path d="M298,140 Q348,124 392,145 Q424,162 425,192 Q426,224 400,240 Q368,256 326,250 Q290,242 274,218 Q262,192 274,165 Q282,150 298,140Z" fill="rgba(90,170,230,0.24)" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>
+        <!-- Africa -->
+        <path d="M246,220 Q274,212 290,238 Q305,263 296,300 Q285,334 262,344 Q240,348 225,324 Q213,298 220,264 Q228,234 246,220Z" fill="rgba(90,170,230,0.22)" stroke="rgba(255,255,255,0.15)" stroke-width="0.9"/>
+        <!-- South America -->
+        <path d="M152,274 Q178,264 192,288 Q205,314 200,352 Q193,384 170,390 Q146,392 132,366 Q120,336 126,302 Q132,274 152,274Z" fill="rgba(90,170,230,0.2)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>
+        <!-- Australia -->
+        <path d="M378,310 Q404,302 420,322 Q432,345 420,365 Q406,378 384,372 Q362,363 358,342 Q355,318 378,310Z" fill="rgba(90,170,230,0.2)" stroke="rgba(255,255,255,0.14)" stroke-width="0.9"/>
+      </g>
+
+      <!-- Specular highlight (3D feel) -->
+      <ellipse cx="208" cy="188" rx="72" ry="48" fill="rgba(255,255,255,0.07)" transform="rotate(-22 208 188)" clip-path="url(#gc)"/>
+
+      <!-- Sphere edge -->
+      <circle cx="250" cy="250" r="188" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+
+      <!-- Connection lines -->
+      <g>
+        <line x1="250" y1="250" x2="148" y2="176" stroke="rgba(240,192,64,0.4)" stroke-width="1.1" stroke-dasharray="4,5"/>
+        <line x1="250" y1="250" x2="350" y2="164" stroke="rgba(240,192,64,0.35)" stroke-width="1" stroke-dasharray="4,5"/>
+        <line x1="250" y1="250" x2="262" y2="338" stroke="rgba(240,192,64,0.32)" stroke-width="1" stroke-dasharray="4,5"/>
+        <line x1="250" y1="250" x2="162" y2="322" stroke="rgba(240,192,64,0.28)" stroke-width="1" stroke-dasharray="4,5"/>
+      </g>
+
+      <!-- Glowing city dots -->
+      <circle cx="148" cy="176" r="5.5" fill="rgba(240,192,64,0.95)" filter="url(#dotGlow)"/>
+      <circle cx="350" cy="164" r="5"   fill="rgba(240,192,64,0.9)"  filter="url(#dotGlow)"/>
+      <circle cx="262" cy="338" r="4.5" fill="rgba(240,192,64,0.8)"  filter="url(#dotGlow)"/>
+      <circle cx="162" cy="322" r="4.5" fill="rgba(240,192,64,0.75)" filter="url(#dotGlow)"/>
+      <!-- Center dot -->
+      <circle cx="250" cy="250" r="7"   fill="rgba(240,192,64,1)"    filter="url(#dotGlow)"/>
+
+      <!-- Outer orbital ring -->
+      <circle cx="250" cy="250" r="228" fill="none" stroke="rgba(240,192,64,0.22)" stroke-width="1.5" stroke-dasharray="10,8"/>
+      <circle cx="250" cy="250" r="218" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </svg>
   </div>
 
   <div class="hero-content">
@@ -693,6 +708,63 @@
 
   <div class="pub-grid" id="pubGrid">
     <!-- PUBLICACIONES_INICIO -->
+    <div class="pub-card reveal" data-type="resumen">
+      <div class="pub-card-top">
+        <span class="pub-type">Resumen de noticias</span>
+        <h3>Resumen noticioso internacional: 24–27 de abril de 2026</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>El conflicto entre Estados Unidos e Irán, que se aproxima a los dos meses de duración, atraviesa un momento crítico de estancamiento diplomático. El presidente Donald Trump canceló el viaje de sus pri…</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Internacional</span>
+          <span>27 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-27/resumen.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <div class="pub-card reveal" data-type="tendencias">
+      <div class="pub-card-top">
+        <span class="pub-type">Análisis de tendencias</span>
+        <h3>El mundo en tensión: cinco fracturas que reconfiguran el orden global</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>Ningún otro acontecimiento del corpus genera más ramificaciones geopolíticas que el conflicto entre Estados Unidos e Israel contra Irán. Lo que los artículos revelan, en conjunto, no es solo una guerr…</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Geopolítica</span>
+          <span>27 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-27/tendencias.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <div class="pub-card reveal" data-type="opinion">
+      <div class="pub-card-top">
+        <span class="pub-type">Artículo de opinión</span>
+        <h3>La trampa que nadie nombra: cómo Washington está destruyendo la OTAN desde adentro</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>Hay una imagen que debería detener a cualquier observador de la política internacional: el Pentágono, el cuartel general de la alianza occidental más poderosa de la historia, redactando documentos int…</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Opinión</span>
+          <span>27 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-27/opinion.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+    <div class="pub-card reveal" data-type="newsletter">
+      <div class="pub-card-top">
+        <span class="pub-type">Newsletter</span>
+        <h3>La Hora del Disparo y el Silencio Diplomático — 27 de abril de 2026</h3>
+      </div>
+      <div class="pub-card-body">
+        <p>La guerra entre Estados Unidos e Israel contra Irán lleva casi dos meses sin una salida diplomática a la vista. Esta semana, las conversaciones de paz se estancaron después de que Trump cancelara el v…</p>
+        <div class="pub-meta">
+          <span class="pub-tag">Newsletter</span>
+          <span>27 de abril de 2026</span>
+        </div>
+        <a href="articulos/2026-04-27/newsletter.html" class="pub-link">Leer artículo →</a>
+      </div>
+    </div>
+
     <div class="pub-card reveal" data-type="resumen">
       <div class="pub-card-top">
         <span class="pub-type">Resumen de noticias</span>
@@ -911,6 +983,16 @@
         <h4>Real Instituto Elcano</h4>
         <p>Think tank español de referencia en política exterior, seguridad y relaciones exteriores de España e Iberoamérica.</p>
         <span class="recurso-link">realinstitutoelcano.org →</span>
+      </div>
+    </a>
+    <a href="https://carnegieendowment.org" target="_blank" rel="noopener" class="recurso-card reveal">
+      <div class="recurso-ico">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <h4>Carnegie Endowment</h4>
+        <p>Red global de think tanks dedicada al análisis de conflictos internacionales, democracia y política exterior comparada.</p>
+        <span class="recurso-link">carnegieendowment.org →</span>
       </div>
     </a>
   </div>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Hora del Disparo y el Silencio Diplomático — 27 de abril de 2026 · Espacio POLEX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky:#2a7abf; --sky-dk:#1a5a9a; --sky-lt:#d6eaf8; --sky-pale:#eef6fc;
+      --white:#ffffff; --yellow:#f0c040; --yellow-dk:#d4a415;
+      --ink:#0f1923; --ink-mid:#2c3e50; --muted:#6b7f90; --rule:#cce0f0; --bg:#f7fafd;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif; font-weight: 300; line-height: 1.7; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sky-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 64px;
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sky); box-shadow: 0 2px 20px rgba(42,122,191,.1);
+    }
+    .nav-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .nav-logo-mark {
+      width: 36px; height: 36px; background: var(--sky); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .nav-logo-mark svg { display: block; }
+    .nav-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: var(--sky-dk); letter-spacing: .04em; }
+    .nav-wordmark span { color: var(--yellow-dk); }
+    .nav-back {
+      text-decoration: none; color: var(--ink-mid); font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: .4rem; transition: color .2s;
+    }
+    .nav-back:hover { color: var(--sky-dk); }
+
+    .article-hero {
+      background: linear-gradient(160deg, var(--sky-dk) 0%, var(--sky) 55%, #3a9ad9 100%);
+      padding: 8rem 5vw 4rem; position: relative; overflow: hidden;
+    }
+    .article-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none;
+    }
+    .article-hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .article-type-badge {
+      display: inline-block; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      background: rgba(240,192,64,.25); border: 1px solid rgba(240,192,64,.5);
+      color: var(--yellow); padding: .25rem .8rem; border-radius: 2px; margin-bottom: 1.2rem;
+    }
+    .article-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700;
+      color: var(--white); line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .article-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      color: rgba(255,255,255,.6); font-size: .78rem;
+    }
+    .article-meta-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      padding: .2rem .7rem; border-radius: 20px; color: rgba(255,255,255,.8); font-size: .72rem;
+    }
+
+    /* AdSense slots */
+    .ad-slot {
+      background: var(--sky-pale); border: 1px dashed var(--rule);
+      border-radius: 4px; padding: 1rem; text-align: center;
+      color: var(--muted); font-size: .75rem; margin: 2rem 0;
+      min-height: 90px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .article-body {
+      max-width: 800px; margin: 0 auto; padding: 3rem 5vw 5rem;
+    }
+    .article-body h1, .article-body h2 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 700;
+      color: var(--sky-dk); margin: 2rem 0 .8rem; line-height: 1.2;
+    }
+    .article-body h1 { font-size: 2rem; }
+    .article-body h2 { font-size: 1.6rem; border-bottom: 2px solid var(--sky-lt); padding-bottom: .4rem; }
+    .article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink-mid); margin: 1.5rem 0 .5rem; }
+    .article-body p { margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.8; color: var(--ink-mid); }
+    .article-body strong { color: var(--ink); font-weight: 600; }
+    .article-body em { font-style: italic; color: var(--ink-mid); }
+    .article-body ul, .article-body ol { margin: 1rem 0 1.2rem 1.5rem; }
+    .article-body li { margin-bottom: .5rem; font-size: 1rem; color: var(--ink-mid); line-height: 1.7; }
+    .article-body blockquote {
+      border-left: 4px solid var(--yellow); margin: 1.5rem 0;
+      padding: .8rem 1.2rem; background: var(--sky-pale); border-radius: 0 4px 4px 0;
+      font-style: italic; color: var(--ink-mid);
+    }
+    .article-body hr { border: none; border-top: 2px solid var(--rule); margin: 2rem 0; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--sky); font-weight: 600; font-size: .85rem;
+      margin-bottom: 2rem; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--yellow-dk); }
+
+    footer {
+      background: #080f17; padding: 2.2rem 5vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .footer-brand span { color: var(--yellow); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.35); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-brand">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" width="36" height="36" aria-hidden="true">
+        <circle cx="18" cy="18" r="13" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <ellipse cx="18" cy="18" rx="13" ry="5" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <ellipse cx="18" cy="18" rx="5" ry="13" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <ellipse cx="18" cy="13" rx="10" ry="3.5" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>
+        <rect x="0" y="31" width="36" height="5" fill="#f0c040"/>
+        <text x="18" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#f0c040">P</text>
+      </svg>
+    </div>
+    <span class="nav-wordmark">Espacio <span>POLEX</span></span>
+  </a>
+  <a href="../../index.html#publicaciones" class="nav-back">← Volver a publicaciones</a>
+</nav>
+
+<div class="article-hero">
+  <div class="article-hero-content">
+    <span class="article-type-badge">Newsletter</span>
+    <h1>La Hora del Disparo y el Silencio Diplomático — 27 de abril de 2026</h1>
+    <div class="article-meta">
+      <span class="article-meta-tag">🌐 Espacio POLEX</span>
+      <span>27 de abril de 2026</span>
+      <span class="article-meta-tag">Newsletter</span>
+    </div>
+  </div>
+</div>
+
+<div class="article-body">
+  <a href="../../index.html#publicaciones" class="back-btn">← Volver a publicaciones</a>
+
+  <!-- ADSENSE: TOP — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <h2>La Hora del Disparo y el Silencio Diplomático — 27 de abril de 2026</h2>
+<p><em>(Edición: "Fuego cruzado: guerras que no terminan y otras que apenas comienzan")</em></p>
+<hr />
+<h3>La historia principal</h3>
+<p>La guerra entre Estados Unidos e Israel contra Irán lleva casi dos meses sin una salida diplomática a la vista. Esta semana, las conversaciones de paz se estancaron después de que Trump cancelara el viaje de sus enviados a Islamabad y Teherán declarara que no negociará mientras se sienta amenazada. Paradójicamente, Trump también lanzó un mensaje más conciliador: dijo que los líderes iraníes "pueden llamar por teléfono" si quieren hablar. El canciller iraní, Araghchi, viajó a Moscú para reunirse con Putin, buscando respaldo diplomático en un contexto donde los mediadores escasean y la credibilidad de un acuerdo se erosiona con cada semana que pasa.</p>
+<p>Lo que agrava el panorama es la tensión que el conflicto ha generado dentro de la propia alianza occidental. Un correo interno del Pentágono —filtrado y confirmado— propone castigar a aliados que no apoyaron la guerra contra Irán: suspender a España de la OTAN y revisar el respaldo estadounidense a la soberanía británica sobre las Malvinas. La OTAN respondió que no existe "ninguna disposición" para expulsar miembros, pero el daño político ya está hecho. El rey Carlos III llegará en días a Washington en una visita de Estado que promete ser incómoda.</p>
+<p>El conflicto reordena también las cadenas de suministro globales. La crisis en el transporte marítimo del Medio Oriente ha disparado el perfil del corredor ferroviario China-Europa, que conecta hoy 235 ciudades en 26 países europeos con más de 120 destinos chinos. Lo que nació como experimento logístico se convierte, sin que nadie lo planificara así, en columna vertebral alternativa del comercio intercontinental.</p>
+<hr />
+<h3>En breve</h3>
+<ul>
+<li><strong>Israel: oposición unida contra Netanyahu.</strong> Los ex primeros ministros Naftali Bennett y Yair Lapid fusionaron sus partidos de cara a las próximas elecciones. La nueva fuerza podría superar en votos al Likud, en un país agotado por la guerra y la gestión de Netanyahu.</li>
+<li><strong>Orbán cae, Hungría cambia.</strong> Viktor Orbán abandonó el Parlamento húngaro tras la derrota aplastante de su partido, que regresa a la oposición después de años de dominio absoluto. Un cambio sísmico en la política europea.</li>
+<li><strong>Gasto militar: otro récord histórico.</strong> El Instituto Internacional de Estocolmo (SIPRI) confirmó que el gasto armamentístico global alcanzó un nuevo máximo en 2025, y advierte que la tendencia no muestra señales de revertirse.</li>
+<li><strong>Rusia y Corea del Norte profundizan su alianza.</strong> Moscú y Pyongyang firmaron un acuerdo de cooperación militar "a largo plazo". El ministro de Defensa ruso inauguró además un memorial a los soldados norcoreanos caídos en Ucrania.</li>
+<li><strong>Siria: primera audiencia contra funcionarios de Assad.</strong> Un tribunal en Damasco inició el primer juicio contra exfuncionarios del régimen de Bashar Assad, incluyendo al propio expresidente —juzgado en ausencia— quien se cree refugiado en Rusia.</li>
+<li><strong>Atentado en Washington.</strong> Un hombre armado irrumpió en la cena de corresponsales de la Casa Blanca donde estaba presente Trump. Fue detenido. Las autoridades investigan si actuó solo y si el presidente era su objetivo principal.</li>
+</ul>
+<hr />
+<h3>Perspectiva latinoamericana</h3>
+<p>El episodio de las Malvinas vuelve a poner a América Latina en el tablero geopolítico sin que la región haya buscado ese protagonismo. El memo del Pentágono que sugiere "revisar" el respaldo estadounidense a la soberanía británica sobre las islas —como palanca de presión sobre Londres— reaviva un debate que Argentina nunca cerró. Si Washington efectivamente relativiza su postura, el impacto diplomático en Buenos Aires será inmediato, aunque la Casa Rosada deberá navegar con cuidado entre el alineamiento con Trump y las expectativas históricas sobre la soberanía insular.</p>
+<p>Más ampliamente, la guerra contra Irán y el caos en el transporte marítimo global golpean a economías latinoamericanas que dependen del comercio exterior. El encarecimiento del petróleo y la disrupción logística no son abstracciones: se traducen en inflación importada, mayores costos de financiamiento y presión sobre reservas. La región observa el conflicto desde lejos, pero lo siente en el bolsillo.</p>
+<hr />
+<h3>Para seguir leyendo</h3>
+<ul>
+<li><strong>"US Floats Punishing NATO Members for Refusing to Join Iran War"</strong> <em>(Foreign Policy)</em> — Documento clave para entender hasta dónde llega la presión de Washington sobre sus propios aliados y qué significa para la cohesión de Occidente.</li>
+<li><strong>"Middle East shipping crisis elevates China-Europe railway's profile"</strong> <em>(South China Morning Post)</em> — Explica cómo la guerra remodela silenciosamente el comercio global y fortalece la influencia china en infraestructura continental.</li>
+<li><strong>"Mood in Russia turns bleak as war in Ukraine drags on"</strong> <em>(The Washington Post)</em> — Un retrato interior de una Rusia que empieza a acusar el desgaste: caída de popularidad de Putin, economía bajo presión y ciudadanos que expresan desesperanza.</li>
+</ul>
+<hr />
+<h3>Cierre editorial</h3>
+<p>El mundo esta semana parece atrapado en una geografía de conflictos que se prolongan sin resolución y de alianzas que se agrietan desde adentro. La diplomacia se mueve más lenta que los ejércitos, y los documentos filtrados revelan más sobre las intenciones reales de los gobiernos que sus declaraciones oficiales. En ese escenario, la pregunta que importa no es cuándo terminará cada guerra, sino qué tipo de orden internacional quedará en pie cuando lo hagan.</p>
+
+  <!-- ADSENSE: BOTTOM — reemplazá este bloque con tu código de Google AdSense -->
+  <div class="ad-slot">
+    Espacio publicitario · Google AdSense
+  </div>
+
+  <a href="../../index.html#publicaciones" class="back-btn" style="margin-top:1rem;">← Volver a publicaciones</a>
+</div>
+
+<footer>
+  <div class="footer-brand">Espacio <span>POLEX</span></div>
+  <p>© 2026 · Política Internacional & Relaciones Internacionales</p>
+</footer>
+
+</body>
+</html>
